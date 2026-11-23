@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Week 19 Lesson 2: Trench War and Attrition: Ypres, Verdun, the Somme</title>
+<style>
+body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
+.canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; }
+@media print { body { background: #fff; } .canvas-frame { box-shadow: none; } }
+
+.optima-widget { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
+.widget-kicker { font-size: 11px; color: #1B6A94; margin-bottom: 10px; letter-spacing: 0.4px; }
+.widget-question { font-size: 17px; color: #0E1C42; margin-bottom: 14px; line-height: 1.55; }
+.widget-row { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
+.widget-row-prompt { font-size: 15px; color: #0E1C42; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
+.widget-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.widget-options button { background: #FFFFFF; border: 1.5px solid #D0D9E8; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #0E1C42; cursor: pointer; transition: all 0.15s; font-family: inherit; }
+.widget-options button:hover { background: #F4F6FA; border-color: #55C8E8; }
+.widget-options button.selected { background: #0E1C42; color: #FFFFFF; border-color: #0E1C42; }
+.widget-options button.correct { background: #D8F0DD; border-color: #2A9D5C; color: #1A6B3D; }
+.widget-options button.incorrect { background: #FDECEC; border-color: #C0392B; color: #8A1F16; }
+.widget-feedback { background: #FFFFFF; border-left: 3px solid #C7922C; padding: 10px 14px; font-size: 15px; color: #1a2340; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
+.widget-feedback.show { display: block; }
+.row-feedback { padding: 8px 12px; margin-top: 8px; font-size: 14px; border-radius: 4px; line-height: 1.5; }
+.row-feedback.correct { background: #D8F0DD; border-left: 3px solid #2A9D5C; color: #1A6B3D; }
+.row-feedback.incorrect { background: #FDECEC; border-left: 3px solid #C0392B; color: #8A1F16; }
+.widget-reset { background: transparent; border: 1px solid #C7922C; color: #C7922C; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
+.widget-reset:hover { background: #FDF3E3; }
+.ow-scale .widget-options { justify-content: space-between; }
+.ow-scale .widget-options button { flex: 1; text-align: center; }
+.ow-flip { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 18px 20px; cursor: pointer; text-align: center; }
+.ow-flip .ow-flip-back { display: none; color: #1a2340; }
+.ow-flip.flipped .ow-flip-front { display: none; }
+.ow-flip.flipped .ow-flip-back { display: block; }
+
+
+.gloss { border-bottom: 1px dotted #55C8E8; cursor: help; position: relative; }
+.gloss:hover .gloss-tip, .gloss:focus .gloss-tip { display: block; }
+.gloss-tip { display: none; position: absolute; z-index: 30; bottom: 100%; left: 0; width: 260px; background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 6px; padding: 10px 12px; margin-bottom: 6px; box-shadow: 0 6px 18px rgba(14,28,66,0.18); font-size: 13px; line-height: 1.5; color: #1a2340; }
+.gloss-pron { display: block; color: #55C8E8; font-style: italic; margin-bottom: 4px; }
+.gloss-audio { background: none; border: none; padding: 0 0 0 2px; font-size: 12px; cursor: pointer; vertical-align: middle; }
+
+
+.om-figure { margin: 0; }
+.om-svg { display: block; width: 100%; height: auto; border: 1px solid #D0D9E8; border-radius: 6px; }
+.om-label { pointer-events: none; }
+.om-hi { animation: omflash 1.6s ease-out 1; }
+@keyframes omflash { 0%,100% { fill: #0E1C42; } 30%,60% { fill: #C0392B; } }
+.om-caption { font-size: 13px; color: #6b7a99; line-height: 1.5; margin-top: 10px; }
+.om-maplink { color: #55C8E8; text-decoration: none; border-bottom: 1px dotted #55C8E8; cursor: pointer; }
+@media print { .om-svg { break-inside: avoid; } }
+
+</style>
+</head>
+<body>
+<div class="canvas-frame">
+<div id="optima-read-aloud" data-ra-skip role="region" aria-label="Read aloud">
+<style>
+#optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+#optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+#optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+#optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+#ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+#ora-play:hover:enabled { background: #1B2D5E; }
+#ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+#ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+#ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+#ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+#optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+#ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+#ora-status { font-size: 12px; color: #666; }
+.ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD: LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+    var LABEL_PLAY   = "\u25B6\uFE0F Listen";
+    var LABEL_PAUSE  = "\u23F8\uFE0F Pause";
+    var LABEL_RESUME = "\u25B6\uFE0F Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+    var queue = [];
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[\u201D"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading... " + (idx + 1) + " / " + queue.length;
+    }
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading... " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<div style="background: #0E1C42; border-bottom: 5px solid #55C8E8; padding: 22px 34px;">
+    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 10px;">
+        <div style="width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy" style="width: 50px; height: 40px; object-fit: contain;" /></div>
+        <div>
+            <div style="font-size: 28px; color: #ffffff; line-height: 1.2;">Optima Academy Online</div>
+            <div style="font-size: 12px; color: #55C8E8;">An Education Experience Company</div>
+        </div>
+    </div>
+    <div style="font-size: 36px; color: #ffffff; margin-bottom: 6px;">WORLD HISTORY: ENLIGHTENMENT TO PRESENT</div>
+</div>
+<div style="background: #FFFFFF; border-bottom: 2px solid #D0D9E8; display: flex; flex-wrap: wrap;"><div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Quarter / Module</div>
+        <div style="font-size: 17px; color: #0E1C42;">Q3 &middot; Module 11</div><div style="font-size: 12px; color: #666;">The Marne and the Trenches</div>
+    </div><div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Week</div>
+        <div style="font-size: 17px; color: #0E1C42;">Week 19</div>
+    </div><div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Lesson</div>
+        <div style="font-size: 17px; color: #0E1C42;">Lesson 2</div>
+    </div><div style="flex: 1; min-width: 140px; padding: 12px 16px; ">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Topic</div>
+        <div style="font-size: 17px; color: #0E1C42;">Trench War and Attrition</div>
+    </div></div>
+<div style="padding: 24px 34px;">
+
+<div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #0E1C42; margin-bottom: 6px;">LESSON 2</div>
+        <div style="font-size: 22px; color: #0E1C42; margin-bottom: 4px;">Trench War and Attrition: Ypres, Verdun, the Somme</div>
+        <div style="font-size: 16px; color: #666;">How a war of movement became a war of endurance.</div>
+    </div>
+<div style="background: #FFFFFF; border-top: 3px solid #0E1C42; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C7922C; margin-bottom: 14px;">&#127919; OBJECTIVES</div>
+        <div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; border-left: 3px solid #D0D9E8; padding-left: 14px;"><span style="color: #C7922C; font-size: 16px; flex-shrink: 0;">&#9654;</span><div style="font-size: 16px; color: #1a2340; line-height: 1.55;">Describe why trench warfare developed and what life in the trenches was like.</div></div><div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; border-left: 3px solid #D0D9E8; padding-left: 14px;"><span style="color: #C7922C; font-size: 16px; flex-shrink: 0;">&#9654;</span><div style="font-size: 16px; color: #1a2340; line-height: 1.55;">Compare the aims and results of Verdun and the Somme.</div></div><div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; border-left: 3px solid #D0D9E8; padding-left: 14px;"><span style="color: #C7922C; font-size: 16px; flex-shrink: 0;">&#9654;</span><div style="font-size: 16px; color: #1a2340; line-height: 1.55;">Explain how the idea of attrition shaped the way leaders fought the war.</div></div>
+    </div>
+<div style="background: #FFFFFF; border-top: 3px solid #0E1C42; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C7922C; margin-bottom: 14px;">&#128218; MATERIALS</div>
+        <div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; border-left: 3px solid #D0D9E8; padding-left: 14px;"><span style="color: #C7922C; font-size: 16px; flex-shrink: 0;">&#9654;</span><div style="font-size: 16px; color: #1a2340; line-height: 1.55;">Your notebook and a pen</div></div><div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; border-left: 3px solid #D0D9E8; padding-left: 14px;"><span style="color: #C7922C; font-size: 16px; flex-shrink: 0;">&#9654;</span><div style="font-size: 16px; color: #1a2340; line-height: 1.55;">This week&rsquo;s two primary sources, open in another tab</div></div>
+    </div>
+<div style="background: #FFFFFF; border-top: 3px solid #0E1C42; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C7922C; margin-bottom: 14px;">&#9200; THIS LESSON AT A GLANCE</div>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px; padding:10px 14px; background:#FFFFFF; border:1px solid #D0D9E8; border-radius:6px;">
+        <div style="font-size:15px; color:#1a2340;">Read: Ypres and life in the trenches</div>
+        <span style="display:inline-block; background:#FDF3E3; color:#C7922C; border:1px solid #C7922C; border-radius:999px; padding:2px 11px; font-size:11px; margin-left:10px; vertical-align:middle; white-space:nowrap;">&#9200; 15 min</span>
+    </div><div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px; padding:10px 14px; background:#FFFFFF; border:1px solid #D0D9E8; border-radius:6px;">
+        <div style="font-size:15px; color:#1a2340;">Read: attrition, Verdun, and the Somme</div>
+        <span style="display:inline-block; background:#FDF3E3; color:#C7922C; border:1px solid #C7922C; border-radius:999px; padding:2px 11px; font-size:11px; margin-left:10px; vertical-align:middle; white-space:nowrap;">&#9200; 15 min</span>
+    </div><div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px; padding:10px 14px; background:#FFFFFF; border:1px solid #D0D9E8; border-radius:6px;">
+        <div style="font-size:15px; color:#1a2340;">Study the figure and technology boxes</div>
+        <span style="display:inline-block; background:#FDF3E3; color:#C7922C; border:1px solid #C7922C; border-radius:999px; padding:2px 11px; font-size:11px; margin-left:10px; vertical-align:middle; white-space:nowrap;">&#9200; 5 min</span>
+    </div><div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px; padding:10px 14px; background:#FFFFFF; border:1px solid #D0D9E8; border-radius:6px;">
+        <div style="font-size:15px; color:#1a2340;">Read this week's two primary sources</div>
+        <span style="display:inline-block; background:#FDF3E3; color:#C7922C; border:1px solid #C7922C; border-radius:999px; padding:2px 11px; font-size:11px; margin-left:10px; vertical-align:middle; white-space:nowrap;">&#9200; 10 min</span>
+    </div>
+    </div>
+<div style="background: #FDF3E3; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C7922C; margin-bottom: 14px;">Glossary of Subject Vocabulary</div>
+        <p style="font-size:14px; color:#6b7a99; margin-bottom:12px;">A few words worth reviewing before you read on.</p><div id="gloss-attrition" style="margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid #D0D9E8;">
+        <div style="font-size:16px; color:#0E1C42;"><strong>attrition</strong><button class="gloss-audio" onclick="speakGloss(event,'uh-TRISH-un')" aria-label="Play pronunciation">&#128266;</button></div>
+        <span class="gloss-pron" style="font-size:13px;">uh-TRISH-un</span>
+        <div style="font-size:14px; color:#1a2340; line-height:1.5;">Wearing down an enemy, bit by bit, until he can no longer fight.</div>
+    </div><div id="gloss-bombardment" style="margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid #D0D9E8;">
+        <div style="font-size:16px; color:#0E1C42;"><strong>bombardment</strong><button class="gloss-audio" onclick="speakGloss(event,'bom-BARD-munt')" aria-label="Play pronunciation">&#128266;</button></div>
+        <span class="gloss-pron" style="font-size:13px;">bom-BARD-munt</span>
+        <div style="font-size:14px; color:#1a2340; line-height:1.5;">A long, heavy attack with artillery.</div>
+    </div><div id="gloss-flank" style="margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid #D0D9E8;">
+        <div style="font-size:16px; color:#0E1C42;"><strong>flank</strong><button class="gloss-audio" onclick="speakGloss(event,'FLANGK')" aria-label="Play pronunciation">&#128266;</button></div>
+        <span class="gloss-pron" style="font-size:13px;">FLANGK</span>
+        <div style="font-size:14px; color:#1a2340; line-height:1.5;">The side of an army. It is the weakest part, because soldiers face forward.</div>
+    </div><div id="gloss-general-staff" style="margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid #D0D9E8;">
+        <div style="font-size:16px; color:#0E1C42;"><strong>general staff</strong><button class="gloss-audio" onclick="speakGloss(event,'JEN-er-ul STAF')" aria-label="Play pronunciation">&#128266;</button></div>
+        <span class="gloss-pron" style="font-size:13px;">JEN-er-ul STAF</span>
+        <div style="font-size:14px; color:#1a2340; line-height:1.5;">The group of senior officers who plan a nation&rsquo;s wars.</div>
+    </div><div id="gloss-mobilization" style="margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid #D0D9E8;">
+        <div style="font-size:16px; color:#0E1C42;"><strong>mobilization</strong><button class="gloss-audio" onclick="speakGloss(event,'moh-buh-luh-ZAY-shun')" aria-label="Play pronunciation">&#128266;</button></div>
+        <span class="gloss-pron" style="font-size:13px;">moh-buh-luh-ZAY-shun</span>
+        <div style="font-size:14px; color:#1a2340; line-height:1.5;">Calling soldiers into service and moving them and their supplies to where they will fight.</div>
+    </div><div id="gloss-neutrality" style="margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid #D0D9E8;">
+        <div style="font-size:16px; color:#0E1C42;"><strong>neutrality</strong><button class="gloss-audio" onclick="speakGloss(event,'noo-TRAL-uh-tee')" aria-label="Play pronunciation">&#128266;</button></div>
+        <span class="gloss-pron" style="font-size:13px;">noo-TRAL-uh-tee</span>
+        <div style="font-size:14px; color:#1a2340; line-height:1.5;">Staying out of a war and not taking sides. A neutral country expects the fighting armies to stay off its land.</div>
+    </div><div id="gloss-no-mans-land" style="margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid #D0D9E8;">
+        <div style="font-size:16px; color:#0E1C42;"><strong>no man's land</strong><button class="gloss-audio" onclick="speakGloss(event,'NOH manz LAND')" aria-label="Play pronunciation">&#128266;</button></div>
+        <span class="gloss-pron" style="font-size:13px;">NOH manz LAND</span>
+        <div style="font-size:14px; color:#1a2340; line-height:1.5;">The open ground between two armies&rsquo; trenches.</div>
+    </div><div id="gloss-shell-shock" style="margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid #D0D9E8;">
+        <div style="font-size:16px; color:#0E1C42;"><strong>shell shock</strong><button class="gloss-audio" onclick="speakGloss(event,'SHEL shok')" aria-label="Play pronunciation">&#128266;</button></div>
+        <span class="gloss-pron" style="font-size:13px;">SHEL shok</span>
+        <div style="font-size:14px; color:#1a2340; line-height:1.5;">A breakdown from the strain of war and constant shelling. Soldiers shook, could not sleep, or could not speak.</div>
+    </div>
+    </div>
+<div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C7922C; margin-bottom: 14px;">TODAY'S FOCUS</div>
+        <p style="font-size:17px; color:#1a2340; line-height:1.7; margin:0 0 14px 0;">After the Marne, both sides expected to move again. They did not. For more than three years the Western Front stayed almost where it was. This lesson takes you into the trenches and through three great battles: Ypres, Verdun, and the Somme. Each tried to break the deadlock, and each failed in its own way. As you read, ask what kind of men, and what kind of nations, could keep fighting through such losses.</p>
+    </div>
+<p style="font-size:14px; color:#6b7a99; font-style:italic; margin:0 0 20px 0;">This lesson&rsquo;s graded assessment, the Reading Quiz, follows after you finish reading. Look for it in your Canvas course navigation.</p>
+<div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C7922C; margin-bottom: 14px;">THE RACE TO THE SEA AND YPRES</div>
+        <p style="font-size:17px; color:#1a2340; line-height:1.7; margin:0 0 14px 0;">After the Marne, each army tried to swing around the other&rsquo;s open <span class="gloss" tabindex="0"><strong>flank</strong><button class="gloss-audio" onclick="speakGloss(event,'FLANGK')" aria-label="Play pronunciation">&#128266;</button><span class="gloss-tip"><span class="gloss-pron">FLANGK</span>The side of an army. It is the weakest part, because soldiers face forward. <a class="om-maplink" href="#gloss-flank">See the glossary box.</a></span></span> to the north. The result was a race to the sea. It ended in October and November 1914 around the Belgian town of Ypres. (British soldiers called it &ldquo;Wipers.&rdquo;) In the First Battle of Ypres the Germans attacked again and again, and British, French, and Belgian troops held. The small British professional army, the men who had marched to Mons, was nearly destroyed. Germany lost many young volunteers too, including students who had enlisted in the first excitement of the war.</p>
+<p style="font-size:17px; color:#1a2340; line-height:1.7; margin:0 0 14px 0;">By winter a line of trenches ran about four hundred miles from the Swiss border to the North Sea. Neither side could get around it.</p>
+    </div>
+<div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C7922C; margin-bottom: 14px;">LIFE IN THE TRENCHES</div>
+        <p style="font-size:17px; color:#1a2340; line-height:1.7; margin:0 0 14px 0;">Why did the armies dig in? The answer is firepower. Machine guns and rapid-fire rifles could cut down an advancing line in seconds. Artillery was even deadlier, and shell fragments caused most of the wounds of the war. A soldier who stood up was likely to be hit. A soldier who dug in could survive.</p>
+<p style="font-size:17px; color:#1a2340; line-height:1.7; margin:0 0 14px 0;">So each side built a maze of trenches. A front line faced the enemy. Behind it ran support trenches and reserve trenches, joined by narrow passages. In front lay barbed wire and then <span class="gloss" tabindex="0"><strong>no man's land</strong><button class="gloss-audio" onclick="speakGloss(event,'NOH manz LAND')" aria-label="Play pronunciation">&#128266;</button><span class="gloss-tip"><span class="gloss-pron">NOH manz LAND</span>The open ground between two armies&rsquo; trenches. <a class="om-maplink" href="#gloss-no-mans-land">See the glossary box.</a></span></span>, the shell-torn ground between the armies. In places it was only a few hundred feet wide. Trenches did not run in straight lines. They zigzagged, so that one shell or one enemy rifleman could not sweep a long stretch. Soldiers spent days in the front line and then rotated to the rear. At night, patrols crept into no man&rsquo;s land to repair wire, listen to the enemy, or raid his trenches. They lived with mud, rats, and lice. In wet weather their feet could rot, a condition called trench foot. French soldiers called themselves <span class="gloss" tabindex="0"><em>poilus</em><button class="gloss-audio" onclick="speakGloss(event,'pwah-LOO')" aria-label="Play pronunciation">&#128266;</button><span class="gloss-tip"><span class="gloss-pron">pwah-LOO</span>French slang for an infantry soldier. It means &lsquo;hairy one&rsquo; and it was a name soldiers gave themselves. <a class="om-maplink" href="#gloss-poilu">See the glossary box.</a></span></span>. Soldiers of every army shared the same misery.</p>
+<p style="font-size:17px; color:#1a2340; line-height:1.7; margin:0 0 14px 0;">Constant <span class="gloss" tabindex="0"><strong>bombardment</strong><button class="gloss-audio" onclick="speakGloss(event,'bom-BARD-munt')" aria-label="Play pronunciation">&#128266;</button><span class="gloss-tip"><span class="gloss-pron">bom-BARD-munt</span>A long, heavy attack with artillery. <a class="om-maplink" href="#gloss-bombardment">See the glossary box.</a></span></span> was part of life. Some men could not bear it. Doctors called the condition <span class="gloss" tabindex="0"><strong>shell shock</strong><button class="gloss-audio" onclick="speakGloss(event,'SHEL shok')" aria-label="Play pronunciation">&#128266;</button><span class="gloss-tip"><span class="gloss-pron">SHEL shok</span>A breakdown from the strain of war and constant shelling. Soldiers shook, could not sleep, or could not speak. <a class="om-maplink" href="#gloss-shell-shock">See the glossary box.</a></span></span>. Soldiers shook, could not sleep, or could not speak. Officers at first suspected cowardice, and some men were treated harshly. Only slowly did the armies accept that the strain was real.</p>
+<p style="font-size:17px; color:#1a2340; line-height:1.7; margin:0 0 14px 0;">In April 1915, near Ypres, the Germans released chlorine gas from cylinders on a large scale for the first time. Soon both sides used gas, and every soldier carried a mask. Read the poem in this week&rsquo;s second primary source to see what a gas attack looked like to a man who lived through one.</p>
+    </div>
+<div style="background: #EEF1F8; border-top: 3px solid #55C8E8; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C7922C; margin-bottom: 14px;">Foreign Language Vocabulary</div>
+        <p style="font-size:14px; color:#6b7a99; margin-bottom:12px;">These foreign words appear in this lesson or the one before it. Here is how to say them and what they mean.</p><div id="gloss-kaiser" style="margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid #D0D9E8;">
+        <div style="font-size:16px; color:#0E1C42;"><strong>Kaiser</strong><button class="gloss-audio" onclick="speakGloss(event,'KY-zer')" aria-label="Play pronunciation">&#128266;</button></div>
+        <span class="gloss-pron" style="font-size:13px;">KY-zer</span>
+        <div style="font-size:14px; color:#1a2340; line-height:1.5;">The German word for emperor, taken from the Latin Caesar. In 1914 the Kaiser of Germany was Wilhelm II.</div>
+    </div><div id="gloss-poilu" style="margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid #D0D9E8;">
+        <div style="font-size:16px; color:#0E1C42;"><strong>poilu</strong><button class="gloss-audio" onclick="speakGloss(event,'pwah-LOO')" aria-label="Play pronunciation">&#128266;</button></div>
+        <span class="gloss-pron" style="font-size:13px;">pwah-LOO</span>
+        <div style="font-size:14px; color:#1a2340; line-height:1.5;">French slang for an infantry soldier. It means &lsquo;hairy one&rsquo; and it was a name soldiers gave themselves.</div>
+    </div>
+    </div>
+<div id="fig-19-4-gas"><div style="background: #EEF1F8; border-top: 3px solid #55C8E8; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C7922C; margin-bottom: 14px;">&#128295; TECHNOLOGY</div>
+        <div style="display:flex;flex-wrap:wrap;align-items:flex-start;"><div style="flex:1 1 260px;min-width:240px;"><div style="font-size:17px;color:#0E1C42;font-weight:600;">Poison Gas<button class="gloss-audio" onclick="speakGloss(event,'Poison Gas')" aria-label="Play pronunciation">&#128266;</button></div><p style="font-size:15px; color:#1a2340; line-height:1.6; margin:0 0 10px 0;">The Germans used chlorine gas at the Second Battle of Ypres on April 22, 1915. The gas drifted over the French lines, and soldiers who breathed it choked as it burned their lungs. Later in the war, armies added deadlier gases, including phosgene and mustard gas, and fired them in shells as well as releasing them from cylinders.</p>
+<p style="font-size:15px; color:#1a2340; line-height:1.6; margin:0 0 10px 0;">Gas killed far fewer men than artillery did. But it spread terror, and it injured many soldiers for life. It forced every army to develop gas masks, and soldiers had to learn to put them on within seconds. A gas alarm could turn a quiet night into a scramble in the dark.</p>
+<p style="font-size:15px; color:#1a2340; line-height:1.6; margin:0 0 10px 0;">After the war, many nations agreed to ban the use of poison gas in war, though the weapons were never fully forgotten.</p></div></div>
+    </div></div>
+<div class="optima-widget ow-select" id="w19-2-a">
+        <div class="widget-kicker">CHECK YOUR UNDERSTANDING</div>
+        <div class="widget-question">Use what you read about life in the trenches.</div>
+        <div class="widget-row" data-correct="1" data-hint="Look at the paragraph about how the trenches were built.">
+            <div class="widget-row-prompt">Trenches zigzagged instead of running in straight lines. What problem did that solve?</div>
+            <div class="widget-options"><button data-choice="0" data-fb="Digging speed is not the reason the lesson gives. Look at what one shell or one rifleman could do to a straight trench.">It made the trenches faster to dig</button><button data-choice="1" data-fb="Right. A straight trench let one burst of fire reach a whole line of men. Zigzags cut that reach.">One shell or one enemy rifleman could not sweep a long stretch</button><button data-choice="2" data-fb="The lesson does not give that reason. The danger it names is shells and rifle fire.">It hid the trenches from the enemy's view</button></div>
+        </div><div class="widget-row" data-correct="0" data-hint="Think about what happened to a soldier who stood up.">
+            <div class="widget-row-prompt">A general says, &ldquo;We will win if we simply attack harder.&rdquo; Which fact from the lesson best answers him?</div>
+            <div class="widget-options"><button data-choice="0" data-fb="Right. Firepower favored the defender. That is why the armies dug in, and why attacks cost so many men for so little ground.">Machine guns and artillery could cut down an advancing line in seconds, while a soldier who dug in could survive</button><button data-choice="1" data-fb="True, but it does not answer him. Ask what happened to men who crossed that ground.">In places no man's land was only a few hundred feet wide</button><button data-choice="2" data-fb="Rotation helped the men, but it does not show why a harder attack would fail.">Soldiers rotated to the rear after a few days in the front line</button></div>
+        </div>
+        <button class="widget-reset">Reset</button>
+    </div>
+<div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C7922C; margin-bottom: 14px;">ATTRITION</div>
+        <p style="font-size:17px; color:#1a2340; line-height:1.7; margin:0 0 14px 0;">By 1915 the generals faced a puzzle. Frontal attacks cost huge numbers of men and gained little ground. Some commanders came to believe in <span class="gloss" tabindex="0"><strong>attrition</strong><button class="gloss-audio" onclick="speakGloss(event,'uh-TRISH-un')" aria-label="Play pronunciation">&#128266;</button><span class="gloss-tip"><span class="gloss-pron">uh-TRISH-un</span>Wearing down an enemy, bit by bit, until he can no longer fight. <a class="om-maplink" href="#gloss-attrition">See the glossary box.</a></span></span>: wearing the enemy down until he could no longer fight. If each side lost men at the same rate, the side with more men and more factories would win in the end.</p>
+<p style="font-size:17px; color:#1a2340; line-height:1.7; margin:0 0 14px 0;">This was a cold way to think about war. It also helped explain why the leaders of every country kept going. None could stop without admitting defeat to their own people. The war had become a test of which nation could bear the most.</p>
+    </div>
+<div class="optima-widget" id="w19-2-sim">
+<div class="widget-kicker">TRY THE ARITHMETIC</div>
+<div class="widget-question">Two imaginary armies lose the same number of men every month. Change the numbers and watch which one runs out first. The numbers are made up, to show an idea and not to report history.</div>
+<div style="display:flex; flex-wrap:wrap; gap:14px; margin-bottom:12px;">
+<label style="flex:1 1 200px; font-size:14px; color:#0E1C42;">Army A starts with <b data-v="a">800</b> thousand men<input data-in="a" type="range" min="200" max="1200" step="50" value="800" style="width:100%; accent-color:#0E1C42;"></label>
+<label style="flex:1 1 200px; font-size:14px; color:#0E1C42;">Army B starts with <b data-v="b">600</b> thousand men<input data-in="b" type="range" min="200" max="1200" step="50" value="600" style="width:100%; accent-color:#2196D0;"></label>
+<label style="flex:1 1 200px; font-size:14px; color:#0E1C42;">Each army loses <b data-v="r">50</b> thousand men a month<input data-in="r" type="range" min="10" max="100" step="5" value="50" style="width:100%; accent-color:#C7922C;"></label>
+</div>
+<label style="display:block; font-size:14px; color:#0E1C42; margin-bottom:10px;">Month <b data-v="m">6</b><input data-in="m" type="range" min="0" max="30" step="1" value="6" style="width:100%; accent-color:#0E1C42;"></label>
+<div style="background:#FFFFFF; border:1px solid #D0D9E8; border-radius:6px; padding:12px 14px; margin-bottom:10px;">
+<div style="font-size:13px; color:#0E1C42; margin-bottom:4px;">Army A: <span data-n="a"></span></div>
+<div style="background:#EEF2F8; border-radius:4px; height:18px; margin-bottom:10px; overflow:hidden;"><div data-bar="a" style="background:#0E1C42; height:18px; width:0%; transition:width 0.2s;"></div></div>
+<div style="font-size:13px; color:#0E1C42; margin-bottom:4px;">Army B: <span data-n="b"></span></div>
+<div style="background:#EEF2F8; border-radius:4px; height:18px; overflow:hidden;"><div data-bar="b" style="background:#2196D0; height:18px; width:0%; transition:width 0.2s;"></div></div>
+</div>
+<div data-out style="background:#FFFFFF; border-left:3px solid #C7922C; padding:10px 14px; font-size:15px; color:#1a2340; line-height:1.55; margin:12px 0; border-radius:4px;"></div>
+<div style="font-size:12px; color:#6b7a99; line-height:1.5; margin-bottom:6px;">This simple model leaves out new recruits and new factories. In the real war those mattered too.</div>
+<button class="widget-reset" type="button">Reset</button>
+</div>
+<script>
+(function () {
+  var root = document.getElementById("w19-2-sim");
+  var DEF = { a: 800, b: 600, r: 50, m: 6 };
+  function inp(k) { return root.querySelector('[data-in="' + k + '"]'); }
+  function val(k) { return +inp(k).value; }
+  function update() {
+    var a = val("a"), b = val("b"), r = val("r"), m = val("m");
+    ["a", "b", "r", "m"].forEach(function (k) { root.querySelector('[data-v="' + k + '"]').textContent = val(k); });
+    var ra = Math.max(0, a - r * m), rb = Math.max(0, b - r * m);
+    var mx = Math.max(a, b);
+    root.querySelector('[data-bar="a"]').style.width = (ra / mx * 100) + "%";
+    root.querySelector('[data-bar="b"]').style.width = (rb / mx * 100) + "%";
+    root.querySelector('[data-n="a"]').textContent = ra > 0 ? ra + " thousand men left" : "no men left to fight";
+    root.querySelector('[data-n="b"]').textContent = rb > 0 ? rb + " thousand men left" : "no men left to fight";
+    var msg;
+    if (a === b) {
+      msg = "The armies are the same size and lose men at the same rate, so both run out in month " + Math.ceil(a / r) + ". Numbers alone cannot decide this fight. Something else has to.";
+    } else {
+      var small = a < b ? "A" : "B", big = a < b ? "B" : "A";
+      var ts = Math.ceil(Math.min(a, b) / r);
+      var left = Math.max(0, mx - r * ts);
+      msg = "Army " + small + " can no longer fight in month " + ts + ". By then Army " + big + " still has " + left + " thousand men. Equal losses did not mean an equal outcome. The bigger army wins by outlasting the smaller one.";
+    }
+    root.querySelector("[data-out]").textContent = msg;
+  }
+  ["a", "b", "r", "m"].forEach(function (k) { inp(k).addEventListener("input", update); });
+  root.querySelector(".widget-reset").addEventListener("click", function (e) {
+    e.stopPropagation();
+    ["a", "b", "r", "m"].forEach(function (k) { inp(k).value = DEF[k]; });
+    update();
+  });
+  update();
+})();
+</script>
+<div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C7922C; margin-bottom: 14px;">VERDUN, 1916</div>
+        <p style="font-size:17px; color:#1a2340; line-height:1.7; margin:0 0 14px 0;">In February 1916 the German commander, Erich von Falkenhayn, attacked the French fortress city of Verdun. He later claimed that he wanted to &ldquo;bleed France white.&rdquo; Verdun mattered to French pride, so he expected France to defend it at any cost. The attack began on February 21 with a huge <span class="gloss" tabindex="0"><strong>bombardment</strong><button class="gloss-audio" onclick="speakGloss(event,'bom-BARD-munt')" aria-label="Play pronunciation">&#128266;</button><span class="gloss-tip"><span class="gloss-pron">bom-BARD-munt</span>A long, heavy attack with artillery. <a class="om-maplink" href="#gloss-bombardment">See the glossary box.</a></span></span>. German troops soon captured Fort Douaumont, a key fort that was almost undefended.</p>
+<p style="font-size:17px; color:#1a2340; line-height:1.7; margin:0 0 14px 0;">France held on. General <span class="gloss" tabindex="0"><strong>Philippe P&eacute;tain</strong><button class="gloss-audio" onclick="speakGloss(event,'fee-LEEP pay-TAN')" aria-label="Play pronunciation">&#128266;</button><span class="gloss-tip"><span class="gloss-pron">fee-LEEP pay-TAN</span>Philippe P&eacute;tain was the French general who organized the defense of Verdun and became a national hero. <a class="om-maplink" href="#fig-19-5-petain">Read more below.</a></span></span> took command and organized the defense. A single road, later called the Sacred Way, carried trucks day and night with men and shells. P&eacute;tain rotated divisions in and out, so that most of the French army served at Verdun. The battle lasted until December. Roughly 700,000 men on both sides were killed, wounded, or missing. The French line held, and Verdun became a symbol of France&rsquo;s will to endure. But the cost to both sides was terrible, and the front hardly moved.</p>
+    </div>
+<div id="fig-19-5-petain"><div style="background: #FDF3E3; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C7922C; margin-bottom: 14px;">&#128100; HISTORICAL FIGURE</div>
+        <div style="display:flex;flex-wrap:wrap;align-items:flex-start;"><div style="flex:1 1 260px;min-width:240px;"><div style="font-size:17px;color:#0E1C42;font-weight:600;">Philippe P&eacute;tain<button class="gloss-audio" onclick="speakGloss(event,'fee-LEEP pay-TAN')" aria-label="Play pronunciation">&#128266;</button></div><span class="gloss-pron" style="font-size:13px;display:block;margin-bottom:8px;">fee-LEEP pay-TAN</span><p style="font-size:15px; color:#1a2340; line-height:1.6; margin:0 0 10px 0;">Philippe P&eacute;tain (1856 to 1951) was a French general close to retirement when the war began. He was known as a careful commander who cared about his men and distrusted wasteful attacks. He rose quickly after 1914, and in February 1916 he took command at Verdun.</p>
+<p style="font-size:15px; color:#1a2340; line-height:1.6; margin:0 0 10px 0;">He organized the supply road, rotated tired divisions out, and relied on artillery to protect his infantry. France hailed him as the hero of Verdun. In 1917, after mutinies broke out in the French army, he restored order by improving conditions, granting leave, and ending hopeless offensives. He became a Marshal of France in 1918.</p>
+<p style="font-size:15px; color:#1a2340; line-height:1.6; margin:0 0 10px 0;">In 1940 he would lead the French government that made peace with Germany. You will meet that part of his story in Quarter 4.</p></div></div>
+    </div></div>
+<div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C7922C; margin-bottom: 14px;">THE SOMME, 1916</div>
+        <p style="font-size:17px; color:#1a2340; line-height:1.7; margin:0 0 14px 0;">Britain was now fighting with a huge new army of volunteers. In the summer of 1916 its commander, Sir Douglas Haig, planned a great offensive along the Somme River. It was meant to relieve Verdun and break the German line. A week of artillery fire came first. Haig hoped it would destroy the German barbed wire and dugouts. But many shells did not explode, and German soldiers waited in deep shelters.</p>
+<p style="font-size:17px; color:#1a2340; line-height:1.7; margin:0 0 14px 0;">On July 1 the British infantry climbed out of their trenches and walked toward the German lines. Machine guns met them. The British army suffered about 57,000 casualties that day, nearly 20,000 of them killed. It remains the bloodiest day in the history of the British army. Whole battalions of friends who had enlisted together, called &ldquo;Pals&rdquo; battalions, were nearly wiped out in minutes.</p>
+<p style="font-size:17px; color:#1a2340; line-height:1.7; margin:0 0 14px 0;">The battle went on until November. British, French, and German losses together passed one million men. The Allies gained only about six miles. In September the British used the first tanks, but there were too few, and they broke down too often to change the result.</p>
+    </div>
+<div class="optima-widget ow-select" id="w19-2-b">
+        <div class="widget-kicker">TWO BATTLES, TWO PLANS</div>
+        <div class="widget-question">Compare the thinking behind Verdun and the Somme.</div>
+        <div class="widget-row" data-correct="0" data-hint="Remember his own words about France.">
+            <div class="widget-row-prompt">Falkenhayn expected France to defend Verdun at any cost. Which idea does that expectation show?</div>
+            <div class="widget-options"><button data-choice="0" data-fb="Right. He wanted to bleed France white by forcing it to fight for a place it could not abandon.">Attrition: make the enemy hold a place he cannot give up, and wear him down</button><button data-choice="1" data-fb="Fort Douaumont was almost undefended, but the plan's aim was to make France hold on at any cost, not to surprise it.">Surprise: strike where the enemy is not looking</button><button data-choice="2" data-fb="He wanted the opposite. Making France fight on one spot is a way to wear it down, not to break through.">Breakthrough: tear a hole and pour through</button></div>
+        </div><div class="widget-row" data-correct="2" data-hint="Ask what the shelling was supposed to make possible.">
+            <div class="widget-row-prompt">Haig hoped a week of shelling would clear the German wire and dugouts. What did that hope assume?</div>
+            <div class="widget-options"><button data-choice="0" data-fb="The plan assumed the German line could be broken, not that it would be abandoned.">That the Germans would give up their trenches before the attack</button><button data-choice="1" data-fb="That is attrition. Haig's plan hoped for a break in the line, which is a different idea.">That wearing the enemy down was the only way to win</button><button data-choice="2" data-fb="Right. The shelling was meant to make a breakthrough possible. But many shells did not explode, and the Germans waited in deep shelters.">That enough firepower could break the line and open the way to advance</button></div>
+        </div><div class="widget-row" data-correct="1" data-hint="Compare the losses with the ground that changed hands.">
+            <div class="widget-row-prompt">What did the two battles have to show for their enormous cost?</div>
+            <div class="widget-options"><button data-choice="0" data-fb="Neither did. The front hardly moved at Verdun, and the Allies gained only about six miles on the Somme.">Each side won a clear victory and broke the other's line</button><button data-choice="1" data-fb="Right. Verdun cost roughly 700,000 men and the Somme more than a million, and the map hardly changed.">Very little change on the map: the front hardly moved at Verdun, and the Allies gained about six miles on the Somme</button><button data-choice="2" data-fb="The French line held at Verdun, and the Allies gained only about six miles on the Somme.">Germany took Verdun, and Britain took the Somme</button></div>
+        </div>
+        <button class="widget-reset">Reset</button>
+    </div>
+<div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C7922C; margin-bottom: 14px;">WHAT KEPT THEM GOING?</div>
+        <p style="font-size:17px; color:#1a2340; line-height:1.7; margin:0 0 14px 0;">Why did the armies not break, and why did the nations not quit? This war was fought largely by citizens, not only by professionals. Men had enlisted out of love of country and loyalty to friends, and courage in the trenches was real and often silent. But courage alone does not explain it. Governments controlled the news, and leaders feared the political price of stopping.</p>
+<p style="font-size:17px; color:#1a2340; line-height:1.7; margin:0 0 14px 0;">The philosopher Hegel called war the test of a state&rsquo;s health. By 1917 that test would break some states and harden others. The next lessons ask which nations held together under the strain, and why.</p>
+    </div>
+<div class="optima-widget ow-reflect">
+        <div class="widget-kicker">WHOSE CHOICE MATTERED MOST?</div>
+        <div class="widget-question">Three commanders made choices in 1916 that cost enormous numbers of men. Pick one and think about it. There is no single right answer.</div>
+        <div class="widget-options"><button data-response="He later said he wanted to bleed France white, and he expected France to defend Verdun at any cost. France held on, and about 700,000 men on both sides were killed, wounded, or missing. Judge his choice by what it cost both nations, and by whether the front moved.">Falkenhayn's choice to attack Verdun</button><button data-response="He organized the Sacred Way, rotated divisions so that most of the French army served at Verdun, and relied on artillery to protect his infantry. The line held, and he became a hero. Notice that the cost was terrible even so, and the front hardly moved.">P&eacute;tain's defense of Verdun</button><button data-response="Haig planned a week of shelling to destroy the wire and dugouts, but many shells did not explode and German soldiers waited in deep shelters. The British suffered about 57,000 casualties on the first day, and the Allies gained only about six miles by November. Ask whether another plan could have done better, given what he knew.">Haig's plan for July 1 on the Somme</button></div>
+        <div class="widget-feedback"></div>
+        <button class="widget-reset">Reset</button>
+    </div>
+<div style="background: #FFFFFF; border-top: 3px solid #55C8E8; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C7922C; margin-bottom: 14px;">&#128279; THIS WEEK'S ASSESSMENT</div>
+        <p style="font-size:16px; color:#1a2340; line-height:1.6;">Ready to check your understanding? Look for the Reading Quiz in your Canvas course navigation.</p><p style="font-size:13px; color:#6b7a99; margin-top:8px;">If this assessment has not yet been assigned in Canvas, it will appear there once your teacher publishes it.</p>
+    </div>
+<div style="font-size:13px; color:#6b7a99; border-top:1px dashed #D0D9E8; padding-top:10px; margin-top:4px; margin-bottom:16px;">&#128204; You have reached the end of this module's lessons. Open the short wrap-up survey that closes &ldquo;The Marne and the Trenches.&rdquo; Look for it in your Canvas course navigation.</div>
+
+</div>
+<div style="background: #0E1C42; border-top: 3px solid #55C8E8; padding: 18px 34px; text-align: center;">
+    <div style="font-size: 17px; color: #ffffff; margin-bottom: 6px;"><span style="color: #55C8E8;">Optima Academy Online</span> &middot; WORLD HISTORY: ENLIGHTENMENT TO PRESENT &middot; Quarter 3</div>
+    <div style="font-size: 13px; color: rgba(255,255,255,0.65); margin-bottom: 4px;">Module 11 &middot; The Marne and the Trenches</div>
+    <div style="font-size: 12px; color: rgba(255,255,255,0.4);">&copy; Optima Academy Online</div>
+</div>
+</div>
+<script>
+
+function speakGloss(evt, phonetic) {
+  evt.stopPropagation();
+  evt.preventDefault();
+  if (!window.speechSynthesis) { return; }
+  var u = new SpeechSynthesisUtterance(phonetic);
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(u);
+}
+
+
+function omShowFeature(evt, mapId, featId) {
+  evt.preventDefault();
+  var el = document.getElementById(featId);
+  var box = document.getElementById(mapId);
+  if (box) { box.scrollIntoView({behavior:'smooth', block:'center'}); }
+  if (el) {
+    el.classList.remove('om-hi');
+    void el.offsetWidth;
+    el.classList.add('om-hi');
+  }
+}
+
+
+(function () {
+  document.addEventListener('click', function (e) {
+    var reset = e.target.closest('.widget-reset');
+    if (reset) {
+      var w = reset.closest('.optima-widget');
+      w.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected', 'correct', 'incorrect'); });
+      w.querySelectorAll('.widget-feedback').forEach(function (f) { f.classList.remove('show'); f.textContent = ''; });
+      w.querySelectorAll('.row-feedback').forEach(function (f) { f.remove(); });
+      w.querySelectorAll('.ow-flip.flipped').forEach(function (c) { c.classList.remove('flipped'); });
+      return;
+    }
+    var rBtn = e.target.closest('.ow-reflect .widget-options button');
+    if (rBtn) {
+      var rw = rBtn.closest('.optima-widget');
+      rw.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected'); });
+      rBtn.classList.add('selected');
+      var fb = rw.querySelector('.widget-feedback');
+      fb.textContent = rBtn.dataset.response || '';
+      fb.classList.add('show');
+      return;
+    }
+    var sBtn = e.target.closest('.ow-select .widget-row .widget-options button, .ow-scale .widget-row .widget-options button');
+    if (sBtn) {
+      var row = sBtn.closest('.widget-row');
+      var correct = row.dataset.correct;
+      row.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected', 'correct', 'incorrect'); });
+      var right = sBtn.dataset.choice === correct;
+      sBtn.classList.add(right ? 'correct' : 'incorrect');
+      var text = right ? (sBtn.dataset.fb || row.dataset.fb || 'Right.') : (sBtn.dataset.fb || row.dataset.hint || 'Not quite. Try again.');
+      var rf = row.querySelector('.row-feedback') || row.appendChild(document.createElement('div'));
+      rf.className = 'row-feedback ' + (right ? 'correct' : 'incorrect');
+      rf.textContent = text;
+      return;
+    }
+    var flip = e.target.closest('.ow-flip');
+    if (flip) { flip.classList.toggle('flipped'); return; }
+  });
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Nuremberg and the United Nations</title>
+<style>
+body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
+.canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; }
+@media print { body { background: #fff; } .canvas-frame { box-shadow: none; } }
+
+.optima-widget { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
+.widget-kicker { font-size: 11px; color: #1B6A94; margin-bottom: 10px; letter-spacing: 0.4px; }
+.widget-question { font-size: 17px; color: #0E1C42; margin-bottom: 14px; line-height: 1.55; }
+.widget-row { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
+.widget-row-prompt { font-size: 15px; color: #0E1C42; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
+.widget-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.widget-options button { background: #FFFFFF; border: 1.5px solid #D0D9E8; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #0E1C42; cursor: pointer; transition: all 0.15s; font-family: inherit; }
+.widget-options button:hover { background: #F4F6FA; border-color: #55C8E8; }
+.widget-options button.selected { background: #0E1C42; color: #FFFFFF; border-color: #0E1C42; }
+.widget-options button.correct { background: #D8F0DD; border-color: #2A9D5C; color: #1A6B3D; }
+.widget-options button.incorrect { background: #FDECEC; border-color: #C0392B; color: #8A1F16; }
+.widget-feedback { background: #FFFFFF; border-left: 3px solid #C7922C; padding: 10px 14px; font-size: 15px; color: #1a2340; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
+.widget-feedback.show { display: block; }
+.row-feedback { padding: 8px 12px; margin-top: 8px; font-size: 14px; border-radius: 4px; line-height: 1.5; }
+.row-feedback.correct { background: #D8F0DD; border-left: 3px solid #2A9D5C; color: #1A6B3D; }
+.row-feedback.incorrect { background: #FDECEC; border-left: 3px solid #C0392B; color: #8A1F16; }
+.widget-reset { background: transparent; border: 1px solid #C7922C; color: #C7922C; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
+.widget-reset:hover { background: #FDF3E3; }
+.ow-scale .widget-options { justify-content: space-between; }
+.ow-scale .widget-options button { flex: 1; text-align: center; }
+.ow-flip { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 18px 20px; cursor: pointer; text-align: center; }
+.ow-flip .ow-flip-back { display: none; color: #1a2340; }
+.ow-flip.flipped .ow-flip-front { display: none; }
+.ow-flip.flipped .ow-flip-back { display: block; }
+
+
+.gloss { border-bottom: 1px dotted #55C8E8; cursor: help; position: relative; }
+.gloss:hover .gloss-tip, .gloss:focus .gloss-tip { display: block; }
+.gloss-tip { display: none; position: absolute; z-index: 30; bottom: 100%; left: 0; width: 260px; background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 6px; padding: 10px 12px; margin-bottom: 6px; box-shadow: 0 6px 18px rgba(14,28,66,0.18); font-size: 13px; line-height: 1.5; color: #1a2340; }
+.gloss-pron { display: block; color: #55C8E8; font-style: italic; margin-bottom: 4px; }
+.gloss-audio { background: none; border: none; padding: 0 0 0 2px; font-size: 12px; cursor: pointer; vertical-align: middle; }
+
+
+.om-figure { margin: 0; }
+.om-svg { display: block; width: 100%; height: auto; border: 1px solid #D0D9E8; border-radius: 6px; }
+.om-label { pointer-events: none; }
+.om-hi { animation: omflash 1.6s ease-out 1; }
+@keyframes omflash { 0%,100% { fill: #0E1C42; } 30%,60% { fill: #C0392B; } }
+.om-caption { font-size: 13px; color: #6b7a99; line-height: 1.5; margin-top: 10px; }
+.om-maplink { color: #55C8E8; text-decoration: none; border-bottom: 1px dotted #55C8E8; cursor: pointer; }
+@media print { .om-svg { break-inside: avoid; } }
+
+</style>
+</head>
+<body>
+<div class="canvas-frame">
+<div id="optima-read-aloud" data-ra-skip role="region" aria-label="Read aloud">
+<style>
+#optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+#optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+#optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+#optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+#ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+#ora-play:hover:enabled { background: #1B2D5E; }
+#ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+#ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+#ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+#ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+#optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+#ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+#ora-status { font-size: 12px; color: #666; }
+.ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD: LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+    var LABEL_PLAY   = "\u25B6\uFE0F Listen";
+    var LABEL_PAUSE  = "\u23F8\uFE0F Pause";
+    var LABEL_RESUME = "\u25B6\uFE0F Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+    var queue = [];
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[\u201D"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading... " + (idx + 1) + " / " + queue.length;
+    }
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading... " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<div style="background: #0E1C42; border-bottom: 5px solid #55C8E8; padding: 22px 34px;">
+    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 10px;">
+        <div style="width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy" style="width: 50px; height: 40px; object-fit: contain;" /></div>
+        <div>
+            <div style="font-size: 28px; color: #ffffff; line-height: 1.2;">Optima Academy Online</div>
+            <div style="font-size: 12px; color: #55C8E8;">An Education Experience Company</div>
+        </div>
+    </div>
+    <div style="font-size: 36px; color: #ffffff; margin-bottom: 6px;">WORLD HISTORY: ENLIGHTENMENT TO PRESENT</div>
+</div>
+<div style="background: #FFFFFF; border-bottom: 2px solid #D0D9E8; display: flex; flex-wrap: wrap;"><div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Quarter / Module</div>
+        <div style="font-size: 17px; color: #0E1C42;">Q4 &middot; Victory and Its Judgment</div>
+    </div><div style="flex: 1; min-width: 140px; padding: 12px 16px; ">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Topic</div>
+        <div style="font-size: 17px; color: #0E1C42;">Nuremberg and the United Nations</div>
+    </div></div>
+<div style="padding: 24px 34px;">
+
+<div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 22px; color: #0E1C42; margin-bottom: 4px;">Nuremberg and the United Nations</div>
+        <div style="font-size: 16px; color: #666;">How the victors judged the leaders of Nazi Germany, and what they built to keep the peace.</div>
+    </div>
+<div style="background: #FFFFFF; border-top: 3px solid #0E1C42; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C7922C; margin-bottom: 14px;">&#127919; OBJECTIVES</div>
+        <div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; border-left: 3px solid #D0D9E8; padding-left: 14px;"><span style="color: #C7922C; font-size: 16px; flex-shrink: 0;">&#9654;</span><div style="font-size: 16px; color: #1a2340; line-height: 1.55;">Explain why the Allies tried the Nazi leaders at Nuremberg and what the main charges were.</div></div><div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; border-left: 3px solid #D0D9E8; padding-left: 14px;"><span style="color: #C7922C; font-size: 16px; flex-shrink: 0;">&#9654;</span><div style="font-size: 16px; color: #1a2340; line-height: 1.55;">Describe the objections to the trial and how the court answered them.</div></div><div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; border-left: 3px solid #D0D9E8; padding-left: 14px;"><span style="color: #C7922C; font-size: 16px; flex-shrink: 0;">&#9654;</span><div style="font-size: 16px; color: #1a2340; line-height: 1.55;">Describe how the United Nations was set up and how it differed from the League of Nations.</div></div>
+    </div>
+<div style="background: #FFFFFF; border-top: 3px solid #0E1C42; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C7922C; margin-bottom: 14px;">&#128218; MATERIALS</div>
+        <div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; border-left: 3px solid #D0D9E8; padding-left: 14px;"><span style="color: #C7922C; font-size: 16px; flex-shrink: 0;">&#9654;</span><div style="font-size: 16px; color: #1a2340; line-height: 1.55;">Your notebook and a pen</div></div><div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; border-left: 3px solid #D0D9E8; padding-left: 14px;"><span style="color: #C7922C; font-size: 16px; flex-shrink: 0;">&#9654;</span><div style="font-size: 16px; color: #1a2340; line-height: 1.55;">This week&rsquo;s two primary sources, open in another tab</div></div>
+    </div>
+<div style="background: #FFFFFF; border-top: 3px solid #0E1C42; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C7922C; margin-bottom: 14px;">&#9200; THIS LESSON AT A GLANCE</div>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px; padding:10px 14px; background:#FFFFFF; border:1px solid #D0D9E8; border-radius:6px;">
+        <div style="font-size:15px; color:#1a2340;">Read: the decision to hold a trial, and the trial itself</div>
+        <span style="display:inline-block; background:#FDF3E3; color:#C7922C; border:1px solid #C7922C; border-radius:999px; padding:2px 11px; font-size:11px; margin-left:10px; vertical-align:middle; white-space:nowrap;">&#9200; 15 min</span>
+    </div><div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px; padding:10px 14px; background:#FFFFFF; border:1px solid #D0D9E8; border-radius:6px;">
+        <div style="font-size:15px; color:#1a2340;">Read: the objections, the verdicts, and the United Nations</div>
+        <span style="display:inline-block; background:#FDF3E3; color:#C7922C; border:1px solid #C7922C; border-radius:999px; padding:2px 11px; font-size:11px; margin-left:10px; vertical-align:middle; white-space:nowrap;">&#9200; 15 min</span>
+    </div><div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px; padding:10px 14px; background:#FFFFFF; border:1px solid #D0D9E8; border-radius:6px;">
+        <div style="font-size:15px; color:#1a2340;">Study the figure and city boxes</div>
+        <span style="display:inline-block; background:#FDF3E3; color:#C7922C; border:1px solid #C7922C; border-radius:999px; padding:2px 11px; font-size:11px; margin-left:10px; vertical-align:middle; white-space:nowrap;">&#9200; 5 min</span>
+    </div><div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px; padding:10px 14px; background:#FFFFFF; border:1px solid #D0D9E8; border-radius:6px;">
+        <div style="font-size:15px; color:#1a2340;">Finish your list and draft your discussion post</div>
+        <span style="display:inline-block; background:#FDF3E3; color:#C7922C; border:1px solid #C7922C; border-radius:999px; padding:2px 11px; font-size:11px; margin-left:10px; vertical-align:middle; white-space:nowrap;">&#9200; 10 min</span>
+    </div>
+    </div>
+<div style="background: #FDF3E3; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C7922C; margin-bottom: 14px;">Glossary of Subject Vocabulary</div>
+        <p style="font-size:14px; color:#6b7a99; margin-bottom:12px;">A few words worth reviewing before you read on.</p><div id="gloss-charter" style="margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid #D0D9E8;">
+        <div style="font-size:16px; color:#0E1C42;"><strong>charter</strong><button class="gloss-audio" onclick="speakGloss(event,'CHAR-ter')" aria-label="Play pronunciation">&#128266;</button></div>
+        <span class="gloss-pron" style="font-size:13px;">CHAR-ter</span>
+        <div style="font-size:14px; color:#1a2340; line-height:1.5;">A written document that creates an organization and sets out its purposes and rules.</div>
+    </div><div id="gloss-crimes-against-humanity" style="margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid #D0D9E8;">
+        <div style="font-size:16px; color:#0E1C42;"><strong>crimes against humanity</strong><button class="gloss-audio" onclick="speakGloss(event,'KRYMZ uh-GENST hyoo-MAN-ih-tee')" aria-label="Play pronunciation">&#128266;</button></div>
+        <span class="gloss-pron" style="font-size:13px;">KRYMZ uh-GENST hyoo-MAN-ih-tee</span>
+        <div style="font-size:14px; color:#1a2340; line-height:1.5;">Terrible acts, such as murder, enslavement, and persecution, done against civilians on a large scale.</div>
+    </div><div id="gloss-indictment" style="margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid #D0D9E8;">
+        <div style="font-size:16px; color:#0E1C42;"><strong>indictment</strong><button class="gloss-audio" onclick="speakGloss(event,'in-DYT-ment')" aria-label="Play pronunciation">&#128266;</button></div>
+        <span class="gloss-pron" style="font-size:13px;">in-DYT-ment</span>
+        <div style="font-size:14px; color:#1a2340; line-height:1.5;">A formal written charge that says what crimes a person is accused of.</div>
+    </div><div id="gloss-tribunal" style="margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid #D0D9E8;">
+        <div style="font-size:16px; color:#0E1C42;"><strong>tribunal</strong><button class="gloss-audio" onclick="speakGloss(event,'try-BYOO-nul')" aria-label="Play pronunciation">&#128266;</button></div>
+        <span class="gloss-pron" style="font-size:13px;">try-BYOO-nul</span>
+        <div style="font-size:14px; color:#1a2340; line-height:1.5;">A court set up to hear a special kind of case.</div>
+    </div><div id="gloss-unconditional-surrender" style="margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid #D0D9E8;">
+        <div style="font-size:16px; color:#0E1C42;"><strong>unconditional surrender</strong><button class="gloss-audio" onclick="speakGloss(event,'un-kun-DISH-un-ul suh-REN-der')" aria-label="Play pronunciation">&#128266;</button></div>
+        <span class="gloss-pron" style="font-size:13px;">un-kun-DISH-un-ul suh-REN-der</span>
+        <div style="font-size:14px; color:#1a2340; line-height:1.5;">A surrender in which the defeated side gets no promises in return and accepts whatever terms the winner sets.</div>
+    </div><div id="gloss-veto" style="margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid #D0D9E8;">
+        <div style="font-size:16px; color:#0E1C42;"><strong>veto</strong><button class="gloss-audio" onclick="speakGloss(event,'VEE-toh')" aria-label="Play pronunciation">&#128266;</button></div>
+        <span class="gloss-pron" style="font-size:13px;">VEE-toh</span>
+        <div style="font-size:14px; color:#1a2340; line-height:1.5;">The power to block a decision by saying no.</div>
+    </div>
+    </div>
+<div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C7922C; margin-bottom: 14px;">TODAY'S FOCUS</div>
+        <p style="font-size:17px; color:#1a2340; line-height:1.7; margin:0 0 14px 0;">When the guns stopped, the winners faced two questions. What should be done with the men who had ruled Germany and Japan? And what could keep a third great war from coming? This lesson looks at the trial at Nuremberg and at the founding of the United Nations. Both rested on the hope that law could do what force alone had failed to do. Keep that hope in mind when you read this week&rsquo;s second primary source.</p>
+    </div>
+<p style="font-size:14px; color:#6b7a99; font-style:italic; margin:0 0 20px 0;">This lesson&rsquo;s graded assessment, the Primary Source Exercise, follows after you finish reading. Look for it in your Canvas course navigation.</p>
+<div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C7922C; margin-bottom: 14px;">SHOULD THERE BE A TRIAL?</div>
+        <p style="font-size:17px; color:#1a2340; line-height:1.7; margin:0 0 14px 0;">Germany had given up by <span class="gloss" tabindex="0"><strong>unconditional surrender</strong><button class="gloss-audio" onclick="speakGloss(event,'un-kun-DISH-un-ul suh-REN-der')" aria-label="Play pronunciation">&#128266;</button><span class="gloss-tip"><span class="gloss-pron">un-kun-DISH-un-ul suh-REN-der</span>A surrender in which the defeated side gets no promises in return and accepts whatever terms the winner sets. <a class="om-maplink" href="#gloss-unconditional-surrender">See the glossary box.</a></span></span> on May 8, 1945. The Allies had warned since 1943 that they would punish war criminals, but they did not agree on how. Churchill at one time favored shooting the top Nazi leaders without a trial. The Soviets wanted a show of guilt. Many Americans, led by Secretary of War Henry Stimson, argued for a real trial with real evidence. They believed that a trial would give a permanent record of what had been done, and show the world that the winners were bound by law.</p>
+<p style="font-size:17px; color:#1a2340; line-height:1.7; margin:0 0 14px 0;">Truman agreed, and he chose a justice of the Supreme Court, <span class="gloss" tabindex="0"><strong>Robert Jackson</strong><button class="gloss-audio" onclick="speakGloss(event,'ROB-ert JAK-sun')" aria-label="Play pronunciation">&#128266;</button><span class="gloss-tip"><span class="gloss-pron">ROB-ert JAK-sun</span>Robert Jackson was the American Supreme Court justice who led the prosecution at the Nuremberg trial. <a class="om-maplink" href="#fig-31-4-jackson">Read more below.</a></span></span>, to lead the American case. In August 1945 the four great powers, the United States, Britain, France, and the Soviet Union, signed a <span class="gloss" tabindex="0"><strong>charter</strong><button class="gloss-audio" onclick="speakGloss(event,'CHAR-ter')" aria-label="Play pronunciation">&#128266;</button><span class="gloss-tip"><span class="gloss-pron">CHAR-ter</span>A written document that creates an organization and sets out its purposes and rules. <a class="om-maplink" href="#gloss-charter">See the glossary box.</a></span></span> in London for an International Military Tribunal. The trial was held in <span class="gloss" tabindex="0"><strong>Nuremberg</strong><button class="gloss-audio" onclick="speakGloss(event,'Nuremberg')" aria-label="Play pronunciation">&#128266;</button><span class="gloss-tip"><span class="gloss-pron">Nuremberg</span>Nuremberg was the German city where the Nazis held their party rallies and where the Allies tried their leaders after the war. <a class="om-maplink" href="#fig-31-5-nuremberg">Read more below.</a></span></span>, because its Palace of Justice was still standing and had a prison attached. It was also the city where the Nazis had held their great rallies and passed their race laws.</p>
+    </div>
+<div id="fig-31-4-jackson"><div style="background: #FDF3E3; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C7922C; margin-bottom: 14px;">&#128100; HISTORICAL FIGURE</div>
+        <div style="display:flex;flex-wrap:wrap;align-items:flex-start;"><div style="flex:1 1 260px;min-width:240px;"><div style="font-size:17px;color:#0E1C42;font-weight:600;">Robert Jackson<button class="gloss-audio" onclick="speakGloss(event,'ROB-ert JAK-sun')" aria-label="Play pronunciation">&#128266;</button></div><span class="gloss-pron" style="font-size:13px;display:block;margin-bottom:8px;">ROB-ert JAK-sun</span><p style="font-size:15px; color:#1a2340; line-height:1.6; margin:0 0 10px 0;">Robert Jackson (1892 to 1954) was a self-taught lawyer from upstate New York who never attended a full law school course. He served as Attorney General under Roosevelt, and in 1941 Roosevelt put him on the Supreme Court.</p>
+<p style="font-size:15px; color:#1a2340; line-height:1.6; margin:0 0 10px 0;">He took leave from the Court to lead the American prosecution at Nuremberg, and he shaped the case and the charter. He was a gifted speaker, and his opening speech is remembered as one of the best of the century. The work was hard, and it caused quarrels with the other prosecutors and with his own colleagues. He returned to the Court in 1946 and served until his death.</p></div></div>
+    </div></div>
+<div id="fig-31-5-nuremberg"><div style="background: #FDF3E3; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C7922C; margin-bottom: 14px;">&#127983; CITY</div>
+        <div style="display:flex;flex-wrap:wrap;align-items:flex-start;"><div style="flex:1 1 260px;min-width:240px;"><div style="font-size:17px;color:#0E1C42;font-weight:600;">Nuremberg<button class="gloss-audio" onclick="speakGloss(event,'Nuremberg')" aria-label="Play pronunciation">&#128266;</button></div><p style="font-size:15px; color:#1a2340; line-height:1.6; margin:0 0 10px 0;">Nuremberg is a city in Bavaria, in southern Germany, that was a great center of trade and craft in the Middle Ages. The Nazis chose it for their yearly party rallies, which drew hundreds of thousands, and in 1935 they announced the race laws there.</p>
+<p style="font-size:15px; color:#1a2340; line-height:1.6; margin:0 0 10px 0;">In January 1945 Allied bombers destroyed most of the old city. The Palace of Justice, a large courthouse on the edge of town, was damaged but could be repaired in a few months. The trial began in its largest courtroom in November 1945. The choice of the city was meant to show that the regime had ended where it had made its show of strength.</p></div></div>
+    </div></div>
+<div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C7922C; margin-bottom: 14px;">THE TRIAL</div>
+        <p style="font-size:17px; color:#1a2340; line-height:1.7; margin:0 0 14px 0;">The trial opened on November 20, 1945. Twenty-four men were named in the <span class="gloss" tabindex="0"><strong>indictment</strong><button class="gloss-audio" onclick="speakGloss(event,'in-DYT-ment')" aria-label="Play pronunciation">&#128266;</button><span class="gloss-tip"><span class="gloss-pron">in-DYT-ment</span>A formal written charge that says what crimes a person is accused of. <a class="om-maplink" href="#gloss-indictment">See the glossary box.</a></span></span>, and twenty-two stood in court. Hitler, Himmler, and Goebbels were already dead, so the highest man in the dock was Hermann G&ouml;ring. Four judges sat on the <span class="gloss" tabindex="0"><strong>tribunal</strong><button class="gloss-audio" onclick="speakGloss(event,'try-BYOO-nul')" aria-label="Play pronunciation">&#128266;</button><span class="gloss-tip"><span class="gloss-pron">try-BYOO-nul</span>A court set up to hear a special kind of case. <a class="om-maplink" href="#gloss-tribunal">See the glossary box.</a></span></span>, one from each of the four powers, and each country had its prosecutors. The charges were four: a plot to wage war, crimes against peace, which meant starting an aggressive war, war crimes, and <span class="gloss" tabindex="0"><strong>crimes against humanity</strong><button class="gloss-audio" onclick="speakGloss(event,'KRYMZ uh-GENST hyoo-MAN-ih-tee')" aria-label="Play pronunciation">&#128266;</button><span class="gloss-tip"><span class="gloss-pron">KRYMZ uh-GENST hyoo-MAN-ih-tee</span>Terrible acts, such as murder, enslavement, and persecution, done against civilians on a large scale. <a class="om-maplink" href="#gloss-crimes-against-humanity">See the glossary box.</a></span></span>.</p>
+<p style="font-size:17px; color:#1a2340; line-height:1.7; margin:0 0 14px 0;">Jackson&rsquo;s opening speech on November 21 told the court why the trial mattered, and you will read part of it this week. Most of the proof came from the Nazis themselves, in thousands of captured documents. On November 29 the court watched films of the camps, shot by Allied soldiers. The defendants were allowed lawyers, and they could call witnesses and question those who testified against them. Most of them said that they had only followed orders. The tribunal rejected that defense, though it allowed it to be weighed when deciding the sentence.</p>
+    </div>
+<div class="optima-widget ow-select" id="w31-2-a">
+        <div class="widget-kicker">WHY A TRIAL?</div>
+        <div class="widget-question">Use what you read about how the Allies decided to hold a trial.</div>
+        <div class="widget-row" data-correct="2" data-hint="Ask what a trial can do that a firing squad cannot.">
+            <div class="widget-row-prompt">Churchill at one time favored shooting top Nazi leaders without a trial, but Stimson argued for a real one. What reasons did Stimson's side give?</div>
+            <div class="widget-options"><button data-choice="0" data-fb="The lesson gives other reasons. Look at what it says a trial would leave behind.">A trial would cost less than executions</button><button data-choice="1" data-fb="The Soviets wanted a show of guilt. The case for real evidence came from many Americans.">The Soviets had demanded a fair trial</button><button data-choice="2" data-fb="Right. The point was as much about the winners as about the accused.">A trial would leave a record of what had been done and show that the winners were bound by law</button></div>
+        </div><div class="widget-row" data-correct="0" data-hint="Think about whose records they were.">
+            <div class="widget-row-prompt">Most of the proof at Nuremberg came from thousands of captured German documents. Why does that matter for the fairness of the trial?</div>
+            <div class="widget-options"><button data-choice="0" data-fb="Right. A court that relies on a man's own papers has a firmer base than one that relies on stories told after the war.">The charges rested on the Nazis' own records, and not only on the word of witnesses</button><button data-choice="1" data-fb="The lesson says they were allowed lawyers, and could call witnesses.">The defendants were given no lawyers</button><button data-choice="2" data-fb="The lesson says most of the proof came from the documents. It was evidence.">The judges needed no evidence at all</button></div>
+        </div>
+        <button class="widget-reset">Reset</button>
+    </div>
+<div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C7922C; margin-bottom: 14px;">THE OBJECTIONS</div>
+        <p style="font-size:17px; color:#1a2340; line-height:1.7; margin:0 0 14px 0;">The defense made two serious objections. The first was that the charge of crimes against peace was an <span class="gloss" tabindex="0"><em>ex post facto</em><button class="gloss-audio" onclick="speakGloss(event,'EKS pohst FAK-toh')" aria-label="Play pronunciation">&#128266;</button><span class="gloss-tip"><span class="gloss-pron">EKS pohst FAK-toh</span>A Latin phrase meaning after the fact. An ex post facto law makes an act a crime after it was done. <a class="om-maplink" href="#gloss-ex-post-facto">See the glossary box.</a></span></span> law, a law made after the act. The old rule <span class="gloss" tabindex="0"><em>nullum crimen sine lege</em><button class="gloss-audio" onclick="speakGloss(event,'NUL-um KRIM-en SIN-ay LAY-gay')" aria-label="Play pronunciation">&#128266;</button><span class="gloss-tip"><span class="gloss-pron">NUL-um KRIM-en SIN-ay LAY-gay</span>A Latin phrase meaning no crime without law. It names the rule that no one may be punished for an act that was not against the law when it was done. <a class="om-maplink" href="#gloss-nullum-crimen-sine-lege">See the glossary box.</a></span></span> says that no one may be punished for something that was not a crime when it was done. The tribunal answered that Germany had signed the Kellogg-Briand Pact of 1928, which gave up war as a way of settling quarrels, and that justice would be poorly served if the guilty went free on a technicality. Some American leaders, such as Senator Robert Taft, still thought the principle had been broken.</p>
+<p style="font-size:17px; color:#1a2340; line-height:1.7; margin:0 0 14px 0;">The second objection was that it was victors&rsquo; justice. The Soviet Union had joined Hitler in attacking Poland, and it had shot Polish officers at Katyn. The Soviet prosecutors tried to blame Katyn on the Germans, and the court did not accept it. The Allies had also bombed cities. A fair observer must grant that the tribunal was not perfect. But it heard evidence, and it gave every man a defense, which was more than the Nazis had given their victims.</p>
+    </div>
+<div style="background: #EEF1F8; border-top: 3px solid #55C8E8; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C7922C; margin-bottom: 14px;">Foreign Language Vocabulary</div>
+        <p style="font-size:14px; color:#6b7a99; margin-bottom:12px;">Two Latin terms appear in the section above. Here is how to say them and what they mean.</p><div id="gloss-ex-post-facto" style="margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid #D0D9E8;">
+        <div style="font-size:16px; color:#0E1C42;"><strong>ex post facto</strong><button class="gloss-audio" onclick="speakGloss(event,'EKS pohst FAK-toh')" aria-label="Play pronunciation">&#128266;</button></div>
+        <span class="gloss-pron" style="font-size:13px;">EKS pohst FAK-toh</span>
+        <div style="font-size:14px; color:#1a2340; line-height:1.5;">A Latin phrase meaning after the fact. An ex post facto law makes an act a crime after it was done.</div>
+    </div><div id="gloss-nullum-crimen-sine-lege" style="margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid #D0D9E8;">
+        <div style="font-size:16px; color:#0E1C42;"><strong>nullum crimen sine lege</strong><button class="gloss-audio" onclick="speakGloss(event,'NUL-um KRIM-en SIN-ay LAY-gay')" aria-label="Play pronunciation">&#128266;</button></div>
+        <span class="gloss-pron" style="font-size:13px;">NUL-um KRIM-en SIN-ay LAY-gay</span>
+        <div style="font-size:14px; color:#1a2340; line-height:1.5;">A Latin phrase meaning no crime without law. It names the rule that no one may be punished for an act that was not against the law when it was done.</div>
+    </div>
+    </div>
+<div class="optima-widget ow-reflect">
+        <div class="widget-kicker">AN OBJECTION THAT TROUBLES YOU</div>
+        <div class="widget-question">Which objection to the trial troubles you most?</div>
+        <div class="widget-options"><button data-response="This is the old rule nullum crimen sine lege. The tribunal answered that Germany had signed the Kellogg-Briand Pact of 1928. Senator Taft still thought the principle had been broken. Both views carry weight.">The charge was a law made after the act</button><button data-response="The Soviets had joined Hitler in attacking Poland, and the court did not accept their account of Katyn. The lesson grants that the tribunal was not perfect, and says it heard evidence and gave every man a defense.">It was victors' justice</button><button data-response="The tribunal rejected it, though it allowed it to be weighed when deciding the sentence. That leaves a question for you: how much should a duty to obey count against a duty to refuse?">Following orders was rejected as a defense</button><button data-response="Many held that view. The lesson says the guilty should not go free on a technicality, and it also says the objections were serious. Be ready to answer them.">None of them; the trial was right to go forward</button></div>
+        <div class="widget-feedback"></div>
+        <button class="widget-reset">Reset</button>
+    </div>
+<div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C7922C; margin-bottom: 14px;">THE VERDICTS</div>
+        <p style="font-size:17px; color:#1a2340; line-height:1.7; margin:0 0 14px 0;">The verdicts came on October 1, 1946. Twelve men were sentenced to death, three to life in prison, and four to shorter terms, and three were found not guilty. G&ouml;ring took poison in his cell a few hours before he was to be hanged. The rest of the condemned were executed on October 16. Later American courts at Nuremberg tried doctors, judges, and business leaders. In Tokyo a similar tribunal tried Japan&rsquo;s leaders from 1946 to 1948, and seven men, among them Hideki Tojo, were hanged. In its judgment the Nuremberg tribunal said that crimes are committed by men and not by abstract entities, and that a person has duties that go beyond obedience to his own state. These trials set a principle that leaders can be held to account for crimes against peace and humanity, though many of the same questions about fairness came up there too.</p>
+    </div>
+<div class="optima-widget ow-select" id="w31-2-b">
+        <div class="widget-kicker">VERDICTS AND PRINCIPLES</div>
+        <div class="widget-question">Use what you read about the verdicts and the tribunal's judgment.</div>
+        <div class="widget-row" data-correct="1" data-hint="Look at the lesson's last sentences about what the tribunal said.">
+            <div class="widget-row-prompt">The tribunal said that crimes are committed by men and not by abstract entities. What does that mean for a leader who says the state ordered it?</div>
+            <div class="widget-options"><button data-choice="0" data-fb="That is the view the tribunal rejected.">The state alone is to blame, so no man can be tried</button><button data-choice="1" data-fb="Right. This is the principle the trials set: leaders can be held to account.">A person has duties beyond obedience to his own state, and can be held to account</button><button data-choice="2" data-fb="The tribunal tried twenty-two men, and later courts tried doctors, judges, and business leaders.">Only the highest leader can be tried</button></div>
+        </div><div class="widget-row" data-correct="0" data-hint="Ask what a fixed trial would look like in its results.">
+            <div class="widget-row-prompt">Three defendants were found not guilty. What does that suggest about the trial?</div>
+            <div class="widget-options"><button data-choice="0" data-fb="Right. It does not prove the trial was perfect, but it answers the claim that the result was fixed.">The court weighed each man's case and did not simply convict everyone</button><button data-choice="1" data-fb="The lesson says most of the proof came from captured documents.">The Allies had no evidence at all</button><button data-choice="2" data-fb="A fixed trial would not free anyone. The verdicts differed from man to man.">The trial was a show with the outcome fixed</button></div>
+        </div>
+        <button class="widget-reset">Reset</button>
+    </div>
+<div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C7922C; margin-bottom: 14px;">THE UNITED NATIONS</div>
+        <p style="font-size:17px; color:#1a2340; line-height:1.7; margin:0 0 14px 0;">The second hope was an organization to keep the peace. You have read how the League of Nations failed, partly because the American Senate refused to join. Roosevelt had planned a new body during the war, and in April 1945 delegates from fifty nations met in San Francisco to write its <span class="gloss" tabindex="0"><strong>charter</strong><button class="gloss-audio" onclick="speakGloss(event,'CHAR-ter')" aria-label="Play pronunciation">&#128266;</button><span class="gloss-tip"><span class="gloss-pron">CHAR-ter</span>A written document that creates an organization and sets out its purposes and rules. <a class="om-maplink" href="#gloss-charter">See the glossary box.</a></span></span>. It was signed on June 26. The Senate approved it on July 28 by a vote of 89 to 2, and it took effect on October 24, 1945.</p>
+<p style="font-size:17px; color:#1a2340; line-height:1.7; margin:0 0 14px 0;">All members sit in a General Assembly, but the real power lies in the Security Council. It has five permanent members, the United States, Britain, France, the Soviet Union, and China, and each holds a <span class="gloss" tabindex="0"><strong>veto</strong><button class="gloss-audio" onclick="speakGloss(event,'VEE-toh')" aria-label="Play pronunciation">&#128266;</button><span class="gloss-tip"><span class="gloss-pron">VEE-toh</span>The power to block a decision by saying no. <a class="om-maplink" href="#gloss-veto">See the glossary box.</a></span></span>. Any one of them can block action. This was a price paid for the great powers&rsquo; membership, because they would not join otherwise. But it meant that the United Nations could not act against any of them. The founders were realistic about this, since they knew that peace could not be kept by a body that the strongest states would not obey.</p>
+<p style="font-size:17px; color:#1a2340; line-height:1.7; margin:0 0 14px 0;">The Assembly also created agencies for food, health, and refugees, and in 1948 it adopted a Universal Declaration of Human Rights, though the declaration had no power to enforce itself. Look back at the two efforts of this lesson. Each tried to bind the strong to a rule of law, and each depended on the strong agreeing to be bound. As you read Jackson&rsquo;s words this week, ask whether law that rests on the consent of the powerful is a weakness or a beginning.</p>
+    </div>
+<div class="optima-widget ow-reflect">
+        <div class="widget-kicker">LAW AND THE STRONG</div>
+        <div class="widget-question">Both efforts depended on the strong agreeing to be bound. Which is the better description of that?</div>
+        <div class="widget-options"><button data-response="The veto shows this. Any of the five permanent members can block action, so the United Nations could not act against any of them. The founders knew it.">A weakness, because it fails when the powerful refuse</button><button data-response="The lesson says the trials set a principle that leaders can be held to account, though questions of fairness came up there too. A beginning is not a finished work.">A beginning, because a principle can outlive a failure</button><button data-response="The lesson says the veto was a price paid, because the great powers would not join otherwise. The lesson leaves the weighing to you.">Both, the price of getting the great powers to join</button><button data-response="The founders partly agreed. They knew that peace could not be kept by a body that the strongest states would not obey. The question is whether law and force can work together.">Neither; law means little without force behind it</button></div>
+        <div class="widget-feedback"></div>
+        <button class="widget-reset">Reset</button>
+    </div>
+<div style="background: #FFFFFF; border-top: 3px solid #55C8E8; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C7922C; margin-bottom: 14px;">&#128279; THIS WEEK'S ASSESSMENT</div>
+        <p style="font-size:16px; color:#1a2340; line-height:1.6;">Ready to check your understanding? Look for the Primary Source Exercise in your Canvas course navigation.</p><p style="font-size:13px; color:#6b7a99; margin-top:8px;">If this assessment has not yet been assigned in Canvas, it will appear there once your teacher publishes it.</p>
+    </div>
+<div style="font-size:13px; color:#6b7a99; border-top:1px dashed #D0D9E8; padding-top:10px; margin-top:4px; margin-bottom:16px;">&#128204; You have reached the end of this module's lessons. Open the short wrap-up survey that closes &ldquo;Victory and Its Judgment.&rdquo; Look for it in your Canvas course navigation.</div>
+
+</div>
+<div style="background: #0E1C42; border-top: 3px solid #55C8E8; padding: 18px 34px; text-align: center;">
+    <div style="font-size: 17px; color: #ffffff; margin-bottom: 6px;"><span style="color: #55C8E8;">Optima Academy Online</span> &middot; WORLD HISTORY: ENLIGHTENMENT TO PRESENT &middot; Quarter 4</div>
+    <div style="font-size: 13px; color: rgba(255,255,255,0.65); margin-bottom: 4px;">Victory and Its Judgment</div>
+    <div style="font-size: 12px; color: rgba(255,255,255,0.4);">&copy; Optima Academy Online</div>
+</div>
+</div>
+<script>
+
+function speakGloss(evt, phonetic) {
+  evt.stopPropagation();
+  evt.preventDefault();
+  if (!window.speechSynthesis) { return; }
+  var u = new SpeechSynthesisUtterance(phonetic);
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(u);
+}
+
+
+function omShowFeature(evt, mapId, featId) {
+  evt.preventDefault();
+  var el = document.getElementById(featId);
+  var box = document.getElementById(mapId);
+  if (box) { box.scrollIntoView({behavior:'smooth', block:'center'}); }
+  if (el) {
+    el.classList.remove('om-hi');
+    void el.offsetWidth;
+    el.classList.add('om-hi');
+  }
+}
+
+
+(function () {
+  document.addEventListener('click', function (e) {
+    var reset = e.target.closest('.widget-reset');
+    if (reset) {
+      var w = reset.closest('.optima-widget');
+      w.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected', 'correct', 'incorrect'); });
+      w.querySelectorAll('.widget-feedback').forEach(function (f) { f.classList.remove('show'); f.textContent = ''; });
+      w.querySelectorAll('.row-feedback').forEach(function (f) { f.remove(); });
+      w.querySelectorAll('.ow-flip.flipped').forEach(function (c) { c.classList.remove('flipped'); });
+      return;
+    }
+    var rBtn = e.target.closest('.ow-reflect .widget-options button');
+    if (rBtn) {
+      var rw = rBtn.closest('.optima-widget');
+      rw.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected'); });
+      rBtn.classList.add('selected');
+      var fb = rw.querySelector('.widget-feedback');
+      fb.textContent = rBtn.dataset.response || '';
+      fb.classList.add('show');
+      return;
+    }
+    var sBtn = e.target.closest('.ow-select .widget-row .widget-options button, .ow-scale .widget-row .widget-options button');
+    if (sBtn) {
+      var row = sBtn.closest('.widget-row');
+      var correct = row.dataset.correct;
+      row.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected', 'correct', 'incorrect'); });
+      var right = sBtn.dataset.choice === correct;
+      sBtn.classList.add(right ? 'correct' : 'incorrect');
+      var text = right ? (sBtn.dataset.fb || row.dataset.fb || 'Right.') : (sBtn.dataset.fb || row.dataset.hint || 'Not quite. Try again.');
+      var rf = row.querySelector('.row-feedback') || row.appendChild(document.createElement('div'));
+      rf.className = 'row-feedback ' + (right ? 'correct' : 'incorrect');
+      rf.textContent = text;
+      return;
+    }
+    var flip = e.target.closest('.ow-flip');
+    if (flip) { flip.classList.toggle('flipped'); return; }
+  });
+})();
+
+</script>
+</body>
+</html>

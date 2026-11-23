@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>Paris 1919: Wilson, Clemenceau, and Lloyd George</title>
+<style>
+body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
+.canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; }
+@media print { body { background: #fff; } .canvas-frame { box-shadow: none; } }
+
+.optima-widget { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
+.widget-kicker { font-size: 11px; color: #1B6A94; margin-bottom: 10px; letter-spacing: 0.4px; }
+.widget-question { font-size: 17px; color: #0E1C42; margin-bottom: 14px; line-height: 1.55; }
+.widget-row { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
+.widget-row-prompt { font-size: 15px; color: #0E1C42; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
+.widget-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.widget-options button { background: #FFFFFF; border: 1.5px solid #D0D9E8; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #0E1C42; cursor: pointer; transition: all 0.15s; font-family: inherit; }
+.widget-options button:hover { background: #F4F6FA; border-color: #55C8E8; }
+.widget-options button.selected { background: #0E1C42; color: #FFFFFF; border-color: #0E1C42; }
+.widget-options button.correct { background: #D8F0DD; border-color: #2A9D5C; color: #1A6B3D; }
+.widget-options button.incorrect { background: #FDECEC; border-color: #C0392B; color: #8A1F16; }
+.widget-feedback { background: #FFFFFF; border-left: 3px solid #C7922C; padding: 10px 14px; font-size: 15px; color: #1a2340; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
+.widget-feedback.show { display: block; }
+.row-feedback { padding: 8px 12px; margin-top: 8px; font-size: 14px; border-radius: 4px; line-height: 1.5; }
+.row-feedback.correct { background: #D8F0DD; border-left: 3px solid #2A9D5C; color: #1A6B3D; }
+.row-feedback.incorrect { background: #FDECEC; border-left: 3px solid #C0392B; color: #8A1F16; }
+.widget-reset { background: transparent; border: 1px solid #C7922C; color: #C7922C; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
+.widget-reset:hover { background: #FDF3E3; }
+.ow-scale .widget-options { justify-content: space-between; }
+.ow-scale .widget-options button { flex: 1; text-align: center; }
+.ow-flip { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 18px 20px; cursor: pointer; text-align: center; }
+.ow-flip .ow-flip-back { display: none; color: #1a2340; }
+.ow-flip.flipped .ow-flip-front { display: none; }
+.ow-flip.flipped .ow-flip-back { display: block; }
+
+
+.gloss { border-bottom: 1px dotted #55C8E8; cursor: help; position: relative; }
+.gloss:hover .gloss-tip, .gloss:focus .gloss-tip { display: block; }
+.gloss-tip { display: none; position: absolute; z-index: 30; bottom: 100%; left: 0; width: 260px; background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 6px; padding: 10px 12px; margin-bottom: 6px; box-shadow: 0 6px 18px rgba(14,28,66,0.18); font-size: 13px; line-height: 1.5; color: #1a2340; }
+.gloss-pron { display: block; color: #55C8E8; font-style: italic; margin-bottom: 4px; }
+.gloss-audio { background: none; border: none; padding: 0 0 0 2px; font-size: 12px; cursor: pointer; vertical-align: middle; }
+
+
+.om-figure { margin: 0; }
+.om-svg { display: block; width: 100%; height: auto; border: 1px solid #D0D9E8; border-radius: 6px; }
+.om-label { pointer-events: none; }
+.om-hi { animation: omflash 1.6s ease-out 1; }
+@keyframes omflash { 0%,100% { fill: #0E1C42; } 30%,60% { fill: #C0392B; } }
+.om-caption { font-size: 13px; color: #6b7a99; line-height: 1.5; margin-top: 10px; }
+.om-maplink { color: #55C8E8; text-decoration: none; border-bottom: 1px dotted #55C8E8; cursor: pointer; }
+@media print { .om-svg { break-inside: avoid; } }
+
+</style>
+</head>
+<body>
+<div class="canvas-frame">
+<div id="optima-read-aloud" data-ra-skip role="region" aria-label="Read aloud">
+<style>
+#optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+#optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+#optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+#optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+#ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+#ora-play:hover:enabled { background: #1B2D5E; }
+#ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+#ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+#ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+#ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+#optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+#ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+#ora-status { font-size: 12px; color: #666; }
+.ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD: LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+    var LABEL_PLAY   = "\u25B6\uFE0F Listen";
+    var LABEL_PAUSE  = "\u23F8\uFE0F Pause";
+    var LABEL_RESUME = "\u25B6\uFE0F Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+    var queue = [];
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[\u201D"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading... " + (idx + 1) + " / " + queue.length;
+    }
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading... " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<div style="background: #0E1C42; border-bottom: 5px solid #55C8E8; padding: 22px 34px;">
+    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 10px;">
+        <div style="width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy" style="width: 50px; height: 40px; object-fit: contain;" /></div>
+        <div>
+            <div style="font-size: 28px; color: #ffffff; line-height: 1.2;">Optima Academy Online</div>
+            <div style="font-size: 12px; color: #55C8E8;">An Education Experience Company</div>
+        </div>
+    </div>
+    <div style="font-size: 36px; color: #ffffff; margin-bottom: 6px;">WORLD HISTORY: ENLIGHTENMENT TO PRESENT</div>
+</div>
+<div style="background: #FFFFFF; border-bottom: 2px solid #D0D9E8; display: flex; flex-wrap: wrap;"><div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Quarter / Module</div>
+        <div style="font-size: 17px; color: #0E1C42;">Q3 &middot; The Peace That Failed</div>
+    </div><div style="flex: 1; min-width: 140px; padding: 12px 16px; ">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Topic</div>
+        <div style="font-size: 17px; color: #0E1C42;">Paris 1919: Wilson, Clemenceau, and Lloyd George</div>
+    </div></div>
+<div style="padding: 24px 34px;">
+
+<div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 22px; color: #0E1C42; margin-bottom: 4px;">Paris 1919: Wilson, Clemenceau, and Lloyd George</div>
+        <div style="font-size: 16px; color: #666;">Four men, many promises, and a treaty nobody wanted to sign.</div>
+    </div>
+<div style="font-size:13px; color:#6b7a99; border-top:1px dashed #D0D9E8; padding-top:10px; margin-top:4px; margin-bottom:16px;">&#128204; Before you begin this module, open the short introduction survey that opens &ldquo;The Peace That Failed.&rdquo; Look for it in your Canvas course navigation.</div>
+<div style="background: #FFFFFF; border-top: 3px solid #0E1C42; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C7922C; margin-bottom: 14px;">&#127919; OBJECTIVES</div>
+        <div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; border-left: 3px solid #D0D9E8; padding-left: 14px;"><span style="color: #C7922C; font-size: 16px; flex-shrink: 0;">&#9654;</span><div style="font-size: 16px; color: #1a2340; line-height: 1.55;">Describe how the war ended and who made the peace in Paris.</div></div><div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; border-left: 3px solid #D0D9E8; padding-left: 14px;"><span style="color: #C7922C; font-size: 16px; flex-shrink: 0;">&#9654;</span><div style="font-size: 16px; color: #1a2340; line-height: 1.55;">Summarize the main terms of the Treaty of Versailles and the aims behind them.</div></div><div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; border-left: 3px solid #D0D9E8; padding-left: 14px;"><span style="color: #C7922C; font-size: 16px; flex-shrink: 0;">&#9654;</span><div style="font-size: 16px; color: #1a2340; line-height: 1.55;">Explain why the treaty angered Germany and still left it strong.</div></div>
+    </div>
+<div style="background: #FFFFFF; border-top: 3px solid #0E1C42; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C7922C; margin-bottom: 14px;">&#128218; MATERIALS</div>
+        <div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; border-left: 3px solid #D0D9E8; padding-left: 14px;"><span style="color: #C7922C; font-size: 16px; flex-shrink: 0;">&#9654;</span><div style="font-size: 16px; color: #1a2340; line-height: 1.55;">Your notebook and a pen</div></div><div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; border-left: 3px solid #D0D9E8; padding-left: 14px;"><span style="color: #C7922C; font-size: 16px; flex-shrink: 0;">&#9654;</span><div style="font-size: 16px; color: #1a2340; line-height: 1.55;">This week&rsquo;s two primary sources, open in another tab</div></div>
+    </div>
+<div style="background: #FFFFFF; border-top: 3px solid #0E1C42; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C7922C; margin-bottom: 14px;">&#9200; THIS LESSON AT A GLANCE</div>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px; padding:10px 14px; background:#FFFFFF; border:1px solid #D0D9E8; border-radius:6px;">
+        <div style="font-size:15px; color:#1a2340;">Read: the armistice and the Big Four</div>
+        <span style="display:inline-block; background:#FDF3E3; color:#C7922C; border:1px solid #C7922C; border-radius:999px; padding:2px 11px; font-size:11px; margin-left:10px; vertical-align:middle; white-space:nowrap;">&#9200; 15 min</span>
+    </div><div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px; padding:10px 14px; background:#FFFFFF; border:1px solid #D0D9E8; border-radius:6px;">
+        <div style="font-size:15px; color:#1a2340;">Read: the treaty and the German reaction</div>
+        <span style="display:inline-block; background:#FDF3E3; color:#C7922C; border:1px solid #C7922C; border-radius:999px; padding:2px 11px; font-size:11px; margin-left:10px; vertical-align:middle; white-space:nowrap;">&#9200; 15 min</span>
+    </div><div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px; padding:10px 14px; background:#FFFFFF; border:1px solid #D0D9E8; border-radius:6px;">
+        <div style="font-size:15px; color:#1a2340;">Study the figure and city boxes</div>
+        <span style="display:inline-block; background:#FDF3E3; color:#C7922C; border:1px solid #C7922C; border-radius:999px; padding:2px 11px; font-size:11px; margin-left:10px; vertical-align:middle; white-space:nowrap;">&#9200; 5 min</span>
+    </div><div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px; padding:10px 14px; background:#FFFFFF; border:1px solid #D0D9E8; border-radius:6px;">
+        <div style="font-size:15px; color:#1a2340;">Note your first answer to the discussion question</div>
+        <span style="display:inline-block; background:#FDF3E3; color:#C7922C; border:1px solid #C7922C; border-radius:999px; padding:2px 11px; font-size:11px; margin-left:10px; vertical-align:middle; white-space:nowrap;">&#9200; 10 min</span>
+    </div>
+    </div>
+<div style="background: #FDF3E3; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C7922C; margin-bottom: 14px;">Glossary of Subject Vocabulary</div>
+        <p style="font-size:14px; color:#6b7a99; margin-bottom:12px;">A few words worth reviewing before you read on.</p><div id="gloss-annexation" style="margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid #D0D9E8;">
+        <div style="font-size:16px; color:#0E1C42;"><strong>annexation</strong><button class="gloss-audio" onclick="speakGloss(event,'an-ek-SAY-shun')" aria-label="Play pronunciation">&#128266;</button></div>
+        <span class="gloss-pron" style="font-size:13px;">an-ek-SAY-shun</span>
+        <div style="font-size:14px; color:#1a2340; line-height:1.5;">Taking over another country&rsquo;s land and making it part of your own.</div>
+    </div><div id="gloss-armistice" style="margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid #D0D9E8;">
+        <div style="font-size:16px; color:#0E1C42;"><strong>armistice</strong><button class="gloss-audio" onclick="speakGloss(event,'AR-muh-stis')" aria-label="Play pronunciation">&#128266;</button></div>
+        <span class="gloss-pron" style="font-size:13px;">AR-muh-stis</span>
+        <div style="font-size:14px; color:#1a2340; line-height:1.5;">An agreement to stop fighting. It is not yet a peace treaty.</div>
+    </div><div id="gloss-coup" style="margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid #D0D9E8;">
+        <div style="font-size:16px; color:#0E1C42;"><strong>coup</strong><button class="gloss-audio" onclick="speakGloss(event,'KOO')" aria-label="Play pronunciation">&#128266;</button></div>
+        <span class="gloss-pron" style="font-size:13px;">KOO</span>
+        <div style="font-size:14px; color:#1a2340; line-height:1.5;">A sudden seizure of power from a government, usually by a small group using force.</div>
+    </div><div id="gloss-demilitarize" style="margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid #D0D9E8;">
+        <div style="font-size:16px; color:#0E1C42;"><strong>demilitarize</strong><button class="gloss-audio" onclick="speakGloss(event,'dee-MIL-ih-tuh-ryz')" aria-label="Play pronunciation">&#128266;</button></div>
+        <span class="gloss-pron" style="font-size:13px;">dee-MIL-ih-tuh-ryz</span>
+        <div style="font-size:14px; color:#1a2340; line-height:1.5;">To remove soldiers and fortresses from an area, and to forbid their return.</div>
+    </div><div id="gloss-reparations" style="margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid #D0D9E8;">
+        <div style="font-size:16px; color:#0E1C42;"><strong>reparations</strong><button class="gloss-audio" onclick="speakGloss(event,'rep-uh-RAY-shunz')" aria-label="Play pronunciation">&#128266;</button></div>
+        <span class="gloss-pron" style="font-size:13px;">rep-uh-RAY-shunz</span>
+        <div style="font-size:14px; color:#1a2340; line-height:1.5;">Payments that a defeated nation must make to cover the damage it caused in a war.</div>
+    </div><div id="gloss-self-determination" style="margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid #D0D9E8;">
+        <div style="font-size:16px; color:#0E1C42;"><strong>self-determination</strong><button class="gloss-audio" onclick="speakGloss(event,'self dih-TER-mih-NAY-shun')" aria-label="Play pronunciation">&#128266;</button></div>
+        <span class="gloss-pron" style="font-size:13px;">self dih-TER-mih-NAY-shun</span>
+        <div style="font-size:14px; color:#1a2340; line-height:1.5;">The idea that a people has the right to choose its own government and its own nation.</div>
+    </div>
+    </div>
+<div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C7922C; margin-bottom: 14px;">TODAY'S FOCUS</div>
+        <p style="font-size:17px; color:#1a2340; line-height:1.7; margin:0 0 14px 0;">On November 11, 1918, the guns fell silent. Within two months the leaders of the victorious nations gathered in Paris to decide what kind of peace to make. The treaty they wrote is among the most argued-over documents in modern history. This lesson asks who made it, what choices they faced, and what they could not control. It prepares you for this week&rsquo;s discussion question: was the Treaty of Versailles too harsh, or too weakly enforced?</p>
+    </div>
+<p style="font-size:14px; color:#6b7a99; font-style:italic; margin:0 0 20px 0;">This lesson&rsquo;s graded assessment, the Primary Source Report, follows after you finish reading. Look for it in your Canvas course navigation.</p>
+<div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C7922C; margin-bottom: 14px;">THE GUNS FALL SILENT</div>
+        <p style="font-size:17px; color:#1a2340; line-height:1.7; margin:0 0 14px 0;">By the autumn of 1918 Germany&rsquo;s army was being pushed back, and its allies were collapsing. In late September the German commander, Erich Ludendorff, told the government to ask for peace. Germany asked President Wilson for an <span class="gloss" tabindex="0"><strong>armistice</strong><button class="gloss-audio" onclick="speakGloss(event,'AR-muh-stis')" aria-label="Play pronunciation">&#128266;</button><span class="gloss-tip"><span class="gloss-pron">AR-muh-stis</span>An agreement to stop fighting. It is not yet a peace treaty. <a class="om-maplink" href="#gloss-armistice">See the glossary box.</a></span></span> based on his Fourteen Points. Revolution broke out at home. The Kaiser gave up his throne on November 9 and fled to the Netherlands. Two days later, at five in the morning, German delegates signed an armistice in a railway car in a forest at Compi&egrave;gne. The guns stopped at eleven. The Allies had accepted Wilson&rsquo;s Fourteen Points as the basis for peace, with two reservations. One concerned freedom of the seas, which Britain would not accept. The other concerned payment for damage to civilians.</p>
+<p style="font-size:17px; color:#1a2340; line-height:1.7; margin:0 0 14px 0;">About nine million soldiers had died. Whole regions of northern France and Belgium lay in ruins. But one fact would matter later. German soldiers still stood on foreign soil, and no Allied army had marched into Germany. Many Germans came to believe that their army had not truly been beaten. That belief would be used by enemies of the new German republic.</p>
+    </div>
+<div class="optima-widget" id="w22-1-seq">
+<div class="widget-kicker">PUT IT IN ORDER</div>
+<div class="widget-question">The war ended through a chain of events in a few weeks. Rebuild the chain.</div>
+<div style="font-size:13px; color:#1B6A94; margin-bottom:8px; line-height:1.4;">Tap the events in the order they happened. Tap a placed event to take it back.</div>
+<div data-pool style="display:flex; flex-direction:column; gap:8px; margin-bottom:12px;"></div>
+<div style="font-size:11px; color:#1B6A94; letter-spacing:0.4px; margin-bottom:6px;">YOUR ORDER</div>
+<ol data-list style="margin:0 0 8px 0; padding-left:26px; min-height:24px;"></ol>
+<div data-out style="background:#FFFFFF; border-left:3px solid #C7922C; padding:10px 14px; font-size:15px; color:#1a2340; line-height:1.55; margin:12px 0; border-radius:4px;"></div>
+<button class="widget-reset" type="button">Reset</button>
+</div>
+<script>
+(function () {
+  var root = document.getElementById("w22-1-seq");
+  var events = ["Ludendorff tells the German government to ask for peace.", "Germany asks Wilson for an armistice based on the Fourteen Points.", "Revolution breaks out in Germany.", "The Kaiser gives up his throne and flees to the Netherlands.", "German delegates sign the armistice in a railway car at Compiegne.", "The guns fall silent at eleven that morning."];
+  var order = [4, 2, 0, 5, 1, 3];
+  var placed = [];
+  var pool = root.querySelector("[data-pool]");
+  var list = root.querySelector("[data-list]");
+  var out = root.querySelector("[data-out]");
+  var CHIP = "text-align:left; background:#FFFFFF; border:1.5px solid #D0D9E8; border-radius:8px; padding:9px 12px; font-size:14px; color:#0E1C42; cursor:pointer; font-family:inherit; line-height:1.45;";
+  function draw() {
+    pool.innerHTML = "";
+    list.innerHTML = "";
+    order.forEach(function (i) {
+      if (placed.indexOf(i) === -1) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.style.cssText = CHIP;
+        b.textContent = events[i];
+        b.addEventListener("click", function () { placed.push(i); draw(); });
+        pool.appendChild(b);
+      }
+    });
+    var full = placed.length === events.length;
+    var right = 0;
+    placed.forEach(function (i, pos) {
+      var li = document.createElement("li");
+      li.style.cssText = "margin-bottom:6px;";
+      var b = document.createElement("button");
+      b.type = "button";
+      b.style.cssText = CHIP + " width:100%;";
+      b.textContent = events[i];
+      if (full) {
+        if (i === pos) { right++; b.style.background = "#D8F0DD"; b.style.borderColor = "#2A9D5C"; }
+        else { b.style.background = "#FDECEC"; b.style.borderColor = "#C0392B"; }
+      }
+      b.addEventListener("click", function () { placed.splice(placed.indexOf(i), 1); draw(); });
+      li.appendChild(b);
+      list.appendChild(li);
+    });
+    if (!full) {
+      out.textContent = placed.length + " of " + events.length + " placed. Ask of each event: what had to happen before it could?";
+    } else if (right === events.length) {
+      out.textContent = "Right. Notice that the army's own commander began the chain by asking for peace. Defeat arrived in steps, and the last step was only the signing.";
+    } else {
+      out.textContent = right + " of " + events.length + " are in the right place. " + "Look for the event that had to come first. Who asked for peace before anyone signed anything?";
+    }
+  }
+  root.querySelector(".widget-reset").addEventListener("click", function (e) { e.stopPropagation(); placed = []; draw(); });
+  draw();
+})();
+</script>
+<div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C7922C; margin-bottom: 14px;">THE BIG FOUR</div>
+        <p style="font-size:17px; color:#1a2340; line-height:1.7; margin:0 0 14px 0;">The peace conference opened in Paris in January 1919. Delegates came from more than two dozen nations. Germany and the other defeated powers were not invited. Neither was <span class="gloss" tabindex="0"><em>Bolshevik</em><button class="gloss-audio" onclick="speakGloss(event,'BOHL-shuh-vik')" aria-label="Play pronunciation">&#128266;</button><span class="gloss-tip"><span class="gloss-pron">BOHL-shuh-vik</span>A member of Lenin&rsquo;s party. The Russian word means &lsquo;one of the majority.&rsquo; <a class="om-maplink" href="#gloss-bolshevik">See the glossary box.</a></span></span> Russia. The Allies feared communism, and in March 1919 a short-lived <span class="gloss" tabindex="0"><em>soviet</em><button class="gloss-audio" onclick="speakGloss(event,'SOH-vee-et')" aria-label="Play pronunciation">&#128266;</button><span class="gloss-tip"><span class="gloss-pron">SOH-vee-et</span>The Russian word for council. In 1917 soviets were councils of workers, soldiers, or peasants. <a class="om-maplink" href="#gloss-soviet">See the glossary box.</a></span></span> republic took power in Hungary. That fear shaped their decisions. In practice, four men did most of the work: Wilson of the United States, Georges Clemenceau of France, David Lloyd George of Britain, and Vittorio Orlando of Italy.</p>
+<p style="font-size:17px; color:#1a2340; line-height:1.7; margin:0 0 14px 0;">Each led a nation with different needs. <span class="gloss" tabindex="0"><strong>Clemenceau</strong><button class="gloss-audio" onclick="speakGloss(event,'ZHORZH kleh-mahn-SOH')" aria-label="Play pronunciation">&#128266;</button><span class="gloss-tip"><span class="gloss-pron">ZHORZH kleh-mahn-SOH</span>Georges Clemenceau was the French prime minister who led his country to victory and fought for its safety at the peace conference. <a class="om-maplink" href="#fig-22-1-clemenceau">Read more below.</a></span></span> wanted safety for France. Germany had invaded his country twice in his lifetime. France had lost almost one and a half million men, and its richest northern lands lay devastated. <span class="gloss" tabindex="0"><strong>Lloyd George</strong><button class="gloss-audio" onclick="speakGloss(event,'DAY-vid LLOYD jorj')" aria-label="Play pronunciation">&#128266;</button><span class="gloss-tip"><span class="gloss-pron">DAY-vid LLOYD jorj</span>David Lloyd George was the British prime minister who tried to balance French fears and German resentment at the peace conference. <a class="om-maplink" href="#fig-22-2-lloydgeorge">Read more below.</a></span></span> wanted to protect Britain&rsquo;s navy, its empire, and its trade. He had also won an election in December 1918 on a mood of anger at Germany, and he had promises to keep. Wilson wanted a new kind of peace, based on his Fourteen Points and a League of Nations that would keep order in the world. Orlando wanted the lands that Italy had been promised for entering the war.</p>
+<p style="font-size:17px; color:#1a2340; line-height:1.7; margin:0 0 14px 0;">These aims often clashed, and the men were tired. Wilson himself fell ill with influenza in April. The bargaining was long and bitter. Wilson had called for &ldquo;open covenants of peace, openly arrived at.&rdquo; But the key decisions were made in private rooms, among a handful of men, and the hundreds of experts who prepared the maps and the figures saw only parts of the work.</p>
+    </div>
+<div style="background: #EEF1F8; border-top: 3px solid #55C8E8; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C7922C; margin-bottom: 14px;">Foreign Language Vocabulary</div>
+        <p style="font-size:14px; color:#6b7a99; margin-bottom:12px;">Two foreign-language terms appear just above. Here is how to say them and what they mean.</p><div id="gloss-bolshevik" style="margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid #D0D9E8;">
+        <div style="font-size:16px; color:#0E1C42;"><strong>Bolshevik</strong><button class="gloss-audio" onclick="speakGloss(event,'BOHL-shuh-vik')" aria-label="Play pronunciation">&#128266;</button></div>
+        <span class="gloss-pron" style="font-size:13px;">BOHL-shuh-vik</span>
+        <div style="font-size:14px; color:#1a2340; line-height:1.5;">A member of Lenin&rsquo;s party. The Russian word means &lsquo;one of the majority.&rsquo;</div>
+    </div><div id="gloss-soviet" style="margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid #D0D9E8;">
+        <div style="font-size:16px; color:#0E1C42;"><strong>soviet</strong><button class="gloss-audio" onclick="speakGloss(event,'SOH-vee-et')" aria-label="Play pronunciation">&#128266;</button></div>
+        <span class="gloss-pron" style="font-size:13px;">SOH-vee-et</span>
+        <div style="font-size:14px; color:#1a2340; line-height:1.5;">The Russian word for council. In 1917 soviets were councils of workers, soldiers, or peasants.</div>
+    </div>
+    </div>
+<div id="fig-22-1-clemenceau"><div style="background: #FDF3E3; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C7922C; margin-bottom: 14px;">&#128100; HISTORICAL FIGURE</div>
+        <div style="display:flex;flex-wrap:wrap;align-items:flex-start;"><div style="flex:1 1 260px;min-width:240px;"><div style="font-size:17px;color:#0E1C42;font-weight:600;">Georges Clemenceau<button class="gloss-audio" onclick="speakGloss(event,'ZHORZH kleh-mahn-SOH')" aria-label="Play pronunciation">&#128266;</button></div><span class="gloss-pron" style="font-size:13px;display:block;margin-bottom:8px;">ZHORZH kleh-mahn-SOH</span><p style="font-size:15px; color:#1a2340; line-height:1.6; margin:0 0 10px 0;">Georges Clemenceau (1841 to 1929) was a doctor, a journalist, and a long-serving French politician. He was nicknamed &ldquo;the Tiger&rdquo; for his fierce temper. As a young man he had lived through the German siege of Paris in 1870 to 1871.</p>
+<p style="font-size:15px; color:#1a2340; line-height:1.6; margin:0 0 10px 0;">He became prime minister in November 1917, when France was close to exhaustion, and he refused to consider peace until victory was won. At the Paris conference he was seventy-seven. In February 1919 an assassin shot him, and he returned to work within days. His main goal was to make Germany too weak to attack France again. He pressed for French control of the Rhineland and for heavy payments from Germany. In the end he accepted a promise of British and American help instead. That promise was never kept.</p></div></div>
+    </div></div>
+<div id="fig-22-2-lloydgeorge"><div style="background: #FDF3E3; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C7922C; margin-bottom: 14px;">&#128100; HISTORICAL FIGURE</div>
+        <div style="display:flex;flex-wrap:wrap;align-items:flex-start;"><div style="flex:1 1 260px;min-width:240px;"><div style="font-size:17px;color:#0E1C42;font-weight:600;">David Lloyd George<button class="gloss-audio" onclick="speakGloss(event,'DAY-vid LLOYD jorj')" aria-label="Play pronunciation">&#128266;</button></div><span class="gloss-pron" style="font-size:13px;display:block;margin-bottom:8px;">DAY-vid LLOYD jorj</span><p style="font-size:15px; color:#1a2340; line-height:1.6; margin:0 0 10px 0;">David Lloyd George (1863 to 1945) was a Welsh lawyer who rose from a modest family to become prime minister of Britain in December 1916. He was a gifted speaker and a clever bargainer, and some called him &ldquo;the Welsh Wizard.&rdquo;</p>
+<p style="font-size:15px; color:#1a2340; line-height:1.6; margin:0 0 10px 0;">At the conference he stood between Clemenceau, who wanted a harsh peace, and Wilson, who wanted an idealistic one. He wanted Germany to pay and lose its fleet and its colonies, but he feared a Germany pushed too far. In March 1919 he warned his colleagues that a Germany that felt unjustly treated would look for revenge. He later helped to soften some terms, but the treaty remained heavy.</p>
+<p style="font-size:15px; color:#1a2340; line-height:1.6; margin:0 0 10px 0;">He remained a leading figure in Britain until 1922.</p></div></div>
+    </div></div>
+<div class="optima-widget ow-select" id="w22-1-a">
+        <div class="widget-kicker">WHO IS SPEAKING?</div>
+        <div class="widget-question">Each line is something one of the Big Four might have said. Who is it?</div>
+        <div class="widget-row" data-correct="2" data-hint="Which man brought the Fourteen Points?">
+            <div class="widget-row-prompt">&ldquo;We need a new kind of peace, and a League of Nations to keep order in the world.&rdquo;</div>
+            <div class="widget-options"><button data-choice="0" data-fb="Orlando wanted the lands Italy had been promised for entering the war.">Orlando</button><button data-choice="1" data-fb="Lloyd George wanted to protect Britain's navy, empire, and trade.">Lloyd George</button><button data-choice="2" data-fb="Right. Wilson wanted a new kind of peace based on his Fourteen Points.">Wilson</button><button data-choice="3" data-fb="Clemenceau wanted safety for France.">Clemenceau</button></div>
+        </div><div class="widget-row" data-correct="0" data-hint="Think about who worried about a navy and an empire.">
+            <div class="widget-row-prompt">&ldquo;Protect our navy, our empire, and our trade. I have promises to keep from my election.&rdquo;</div>
+            <div class="widget-options"><button data-choice="0" data-fb="Right. He had won an election in December 1918 on a mood of anger at Germany.">Lloyd George</button><button data-choice="1" data-fb="Orlando wanted the lands Italy had been promised.">Orlando</button><button data-choice="2" data-fb="Clemenceau's first concern was the safety of France.">Clemenceau</button><button data-choice="3" data-fb="Wilson spoke of a League of Nations and a new kind of peace.">Wilson</button></div>
+        </div><div class="widget-row" data-correct="3" data-hint="Think about which country wanted land.">
+            <div class="widget-row-prompt">&ldquo;My country entered the war for lands we were promised.&rdquo;</div>
+            <div class="widget-options"><button data-choice="0" data-fb="Clemenceau wanted safety, not new lands.">Clemenceau</button><button data-choice="1" data-fb="Wilson wanted a League of Nations, not lands.">Wilson</button><button data-choice="2" data-fb="Lloyd George wanted to protect the navy, the empire, and trade.">Lloyd George</button><button data-choice="3" data-fb="Right. Orlando wanted the lands that Italy had been promised for entering the war.">Orlando</button></div>
+        </div><div class="widget-row" data-correct="1" data-hint="Which leader's country had been invaded?">
+            <div class="widget-row-prompt">&ldquo;Germany has invaded my country twice in my lifetime. I want France safe.&rdquo;</div>
+            <div class="widget-options"><button data-choice="0" data-fb="Wilson wanted a League of Nations, not the French frontier.">Wilson</button><button data-choice="1" data-fb="Right. France had lost almost one and a half million men, and he wanted Germany too weak to attack again.">Clemenceau</button><button data-choice="2" data-fb="Orlando wanted the lands that Italy had been promised.">Orlando</button><button data-choice="3" data-fb="Lloyd George wanted to protect Britain's navy, empire, and trade.">Lloyd George</button></div>
+        </div>
+        <button class="widget-reset">Reset</button>
+    </div>
+<div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C7922C; margin-bottom: 14px;">WHAT THE TREATY SAID</div>
+        <p style="font-size:17px; color:#1a2340; line-height:1.7; margin:0 0 14px 0;">The Treaty of Versailles was signed on June 28, 1919, in the Hall of Mirrors at the palace of Versailles. Its terms were heavy. Germany returned Alsace and Lorraine to France. It gave up land to Belgium and Denmark and gave much of its eastern territory to a restored Poland. It lost all its overseas colonies. Its army was limited to 100,000 men, with no tanks, no military aircraft, and no submarines. Its western territory along the Rhine was to be <span class="gloss" tabindex="0"><strong>demilitarized</strong><button class="gloss-audio" onclick="speakGloss(event,'dee-MIL-ih-tuh-ryz')" aria-label="Play pronunciation">&#128266;</button><span class="gloss-tip"><span class="gloss-pron">dee-MIL-ih-tuh-ryz</span>To remove soldiers and fortresses from an area, and to forbid their return. <a class="om-maplink" href="#gloss-demilitarize">See the glossary box.</a></span></span>. Allied troops would occupy parts of the Rhineland for fifteen years. The coal-rich Saar region was placed under League control, with its coal going to France. Union with Austria was forbidden. In all, Germany lost about a tenth of its people and an eighth of its land in Europe.</p>
+<p style="font-size:17px; color:#1a2340; line-height:1.7; margin:0 0 14px 0;">Article 231, which Germans called the &ldquo;war guilt clause,&rdquo; said that Germany and its allies were responsible for all the loss and damage of the war. On that basis Germany had to pay <span class="gloss" tabindex="0"><strong>reparations</strong><button class="gloss-audio" onclick="speakGloss(event,'rep-uh-RAY-shunz')" aria-label="Play pronunciation">&#128266;</button><span class="gloss-tip"><span class="gloss-pron">rep-uh-RAY-shunz</span>Payments that a defeated nation must make to cover the damage it caused in a war. <a class="om-maplink" href="#gloss-reparations">See the glossary box.</a></span></span>. In 1921 the total was set at 132 billion gold marks, a huge sum.</p>
+<p style="font-size:17px; color:#1a2340; line-height:1.7; margin:0 0 14px 0;">The treaty also tried to apply Wilson&rsquo;s principle of <span class="gloss" tabindex="0"><strong>self-determination</strong><button class="gloss-audio" onclick="speakGloss(event,'self dih-TER-mih-NAY-shun')" aria-label="Play pronunciation">&#128266;</button><span class="gloss-tip"><span class="gloss-pron">self dih-TER-mih-NAY-shun</span>The idea that a people has the right to choose its own government and its own nation. <a class="om-maplink" href="#gloss-self-determination">See the glossary box.</a></span></span>. New nations appeared, such as Poland and Czechoslovakia. But it was impossible to draw borders that matched peoples perfectly, and millions of Germans, Hungarians, and others found themselves in foreign states. Wilson&rsquo;s principle did not extend to all peoples. A Japanese proposal to affirm racial equality won a majority of votes at the conference, but Wilson ruled that it needed to be unanimous, and it failed. China was angered when Germany&rsquo;s rights in Shandong went to Japan, and protests began in Beijing on May 4, 1919.</p>
+    </div>
+<div id="fig-22-3-versailles"><div style="background: #FDF3E3; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C7922C; margin-bottom: 14px;">&#127983; CITY</div>
+        <div style="display:flex;flex-wrap:wrap;align-items:flex-start;"><div style="flex:1 1 260px;min-width:240px;"><div style="font-size:17px;color:#0E1C42;font-weight:600;">Versailles<button class="gloss-audio" onclick="speakGloss(event,'Versailles')" aria-label="Play pronunciation">&#128266;</button></div><p style="font-size:15px; color:#1a2340; line-height:1.6; margin:0 0 10px 0;">Versailles lies about twelve miles southwest of Paris. Louis XIV, the Sun King, turned it from a hunting lodge into the grandest palace in Europe in the later 1600s. Its Hall of Mirrors is a long gallery lined with huge windows and mirrors.</p>
+<p style="font-size:15px; color:#1a2340; line-height:1.6; margin:0 0 10px 0;">In January 1871, as the Germans besieged Paris, Prussia&rsquo;s king was proclaimed German Emperor in this hall. For France it was a deep humiliation. In 1919 the French insisted that the peace treaty be signed in the same hall, on June 28, five years to the day after the assassination at Sarajevo. The setting was a deliberate reply to 1871. Many Germans saw it as an insult.</p></div></div>
+    </div></div>
+<div class="optima-widget ow-reflect">
+        <div class="widget-kicker">SEEN FROM BERLIN</div>
+        <div class="widget-question">You are a German delegate reading the terms in May. What stands out to you first?</div>
+        <div class="widget-options"><button data-response="Germany and the other defeated powers were not invited to the conference. Many Germans called the treaty a dictated peace.">We were not allowed to negotiate</button><button data-response="Article 231 said that Germany and its allies were responsible for all the loss and damage of the war, and on that basis Germany had to pay reparations. In 1921 the total was set at 132 billion gold marks.">The war guilt clause</button><button data-response="Germany lost about a tenth of its people and an eighth of its land in Europe. Millions of Germans, Hungarians, and others found themselves in foreign states, because borders cannot be drawn to match peoples perfectly.">The loss of land and people</button><button data-response="The army was limited to 100,000 men, with no tanks, no military aircraft, and no submarines, and the Rhineland was to be demilitarized, with Allied troops occupying parts of it for fifteen years.">The limits on our army</button></div>
+        <div class="widget-feedback"></div>
+        <button class="widget-reset">Reset</button>
+    </div>
+<div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C7922C; margin-bottom: 14px;">SIGNED UNDER A THREAT</div>
+        <p style="font-size:17px; color:#1a2340; line-height:1.7; margin:0 0 14px 0;">Germany had not been allowed to negotiate. When German leaders saw the terms in May, they were outraged. Many Germans called the treaty a <span class="gloss" tabindex="0"><em>Diktat</em><button class="gloss-audio" onclick="speakGloss(event,'DIK-taht')" aria-label="Play pronunciation">&#128266;</button><span class="gloss-tip"><span class="gloss-pron">DIK-taht</span>A German word for a settlement dictated to the loser without real negotiation. Germans used it as a name for the Treaty of Versailles. <a class="om-maplink" href="#gloss-diktat">See the glossary box.</a></span></span>, a dictated peace. The chancellor, Philipp Scheidemann, asked whether any hand would not wither that signed it, and his government resigned rather than sign. The Allies warned that they would resume the war. On June 21 German sailors at Scapa Flow sank their own fleet, which had been held in British hands. A new government gave way, and two German ministers signed.</p>
+<p style="font-size:17px; color:#1a2340; line-height:1.7; margin:0 0 14px 0;">Marshal Foch, the Allied commander, is said to have remarked, &ldquo;This is not peace. It is an armistice for twenty years.&rdquo; Whether or not he said it, many people shared the feeling. The treaty left Germany angry, but it left Germany still large. Its people numbered more than sixty million, against France&rsquo;s forty million, and its factories and coalfields were largely intact.</p>
+<p style="font-size:17px; color:#1a2340; line-height:1.7; margin:0 0 14px 0;">Here lies the heart of the argument you will take up this week. Some say the treaty was too harsh to be forgiven. Others say it was too weak to be enforced. And some say it was less harsh than the peace Germany itself had forced on Russia a year before. A treaty is only as strong as the will of the nations that enforce it.</p>
+    </div>
+<div style="background: #EEF1F8; border-top: 3px solid #55C8E8; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C7922C; margin-bottom: 14px;">Foreign Language Vocabulary</div>
+        <p style="font-size:14px; color:#6b7a99; margin-bottom:12px;">A foreign-language term appears in the section above. Here is how to say it and what it means.</p><div id="gloss-diktat" style="margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid #D0D9E8;">
+        <div style="font-size:16px; color:#0E1C42;"><strong>Diktat</strong><button class="gloss-audio" onclick="speakGloss(event,'DIK-taht')" aria-label="Play pronunciation">&#128266;</button></div>
+        <span class="gloss-pron" style="font-size:13px;">DIK-taht</span>
+        <div style="font-size:14px; color:#1a2340; line-height:1.5;">A German word for a settlement dictated to the loser without real negotiation. Germans used it as a name for the Treaty of Versailles.</div>
+    </div>
+    </div>
+<div class="optima-widget ow-select" id="w22-1-b">
+        <div class="widget-kicker">CHECK YOUR UNDERSTANDING</div>
+        <div class="widget-question">Use what you read about the treaty and its aftermath.</div>
+        <div class="widget-row" data-correct="1" data-hint="Look for what Germany still had after the treaty.">
+            <div class="widget-row-prompt">Which fact best supports the claim that the treaty left Germany angry but still strong?</div>
+            <div class="widget-options"><button data-choice="0" data-fb="That shows where it was signed, not how strong Germany was.">German delegates signed in the Hall of Mirrors</button><button data-choice="1" data-fb="Right. The treaty hurt Germany, but it left its people and its industry in place.">Germany still had more than sixty million people, against France's forty million, and its factories and coalfields were largely intact</button><button data-choice="2" data-fb="That shows the treaty was harsh. The claim is about what Germany kept.">Germany lost all its overseas colonies</button></div>
+        </div><div class="widget-row" data-correct="0" data-hint="Where were the armies when the guns stopped?">
+            <div class="widget-row-prompt">Many Germans believed their army had not truly been beaten. Which fact from the lesson helped that belief?</div>
+            <div class="widget-options"><button data-choice="0" data-fb="Right. That belief would later be used by enemies of the new German republic.">German soldiers still stood on foreign soil, and no Allied army had marched into Germany</button><button data-choice="1" data-fb="That was the basis for the armistice. It does not explain why the army seemed unbeaten.">The Allies accepted the Fourteen Points as a basis for peace</button><button data-choice="2" data-fb="That fed resentment, but it is not about the army.">Germany was not invited to the peace conference</button></div>
+        </div>
+        <button class="widget-reset">Reset</button>
+    </div>
+<div style="background: #FFFFFF; border-top: 3px solid #55C8E8; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C7922C; margin-bottom: 14px;">&#128279; THIS WEEK'S ASSESSMENT</div>
+        <p style="font-size:16px; color:#1a2340; line-height:1.6;">Ready to check your understanding? Look for the Primary Source Report in your Canvas course navigation.</p><p style="font-size:13px; color:#6b7a99; margin-top:8px;">If this assessment has not yet been assigned in Canvas, it will appear there once your teacher publishes it.</p>
+    </div>
+
+</div>
+<div style="background: #0E1C42; border-top: 3px solid #55C8E8; padding: 18px 34px; text-align: center;">
+    <div style="font-size: 17px; color: #ffffff; margin-bottom: 6px;"><span style="color: #55C8E8;">Optima Academy Online</span> &middot; WORLD HISTORY: ENLIGHTENMENT TO PRESENT &middot; Quarter 3</div>
+    <div style="font-size: 13px; color: rgba(255,255,255,0.65); margin-bottom: 4px;">The Peace That Failed</div>
+    <div style="font-size: 12px; color: rgba(255,255,255,0.4);">&copy; Optima Academy Online</div>
+</div>
+</div>
+<script>
+
+function speakGloss(evt, phonetic) {
+  evt.stopPropagation();
+  evt.preventDefault();
+  if (!window.speechSynthesis) { return; }
+  var u = new SpeechSynthesisUtterance(phonetic);
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(u);
+}
+
+
+function omShowFeature(evt, mapId, featId) {
+  evt.preventDefault();
+  var el = document.getElementById(featId);
+  var box = document.getElementById(mapId);
+  if (box) { box.scrollIntoView({behavior:'smooth', block:'center'}); }
+  if (el) {
+    el.classList.remove('om-hi');
+    void el.offsetWidth;
+    el.classList.add('om-hi');
+  }
+}
+
+
+(function () {
+  document.addEventListener('click', function (e) {
+    var reset = e.target.closest('.widget-reset');
+    if (reset) {
+      var w = reset.closest('.optima-widget');
+      w.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected', 'correct', 'incorrect'); });
+      w.querySelectorAll('.widget-feedback').forEach(function (f) { f.classList.remove('show'); f.textContent = ''; });
+      w.querySelectorAll('.row-feedback').forEach(function (f) { f.remove(); });
+      w.querySelectorAll('.ow-flip.flipped').forEach(function (c) { c.classList.remove('flipped'); });
+      return;
+    }
+    var rBtn = e.target.closest('.ow-reflect .widget-options button');
+    if (rBtn) {
+      var rw = rBtn.closest('.optima-widget');
+      rw.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected'); });
+      rBtn.classList.add('selected');
+      var fb = rw.querySelector('.widget-feedback');
+      fb.textContent = rBtn.dataset.response || '';
+      fb.classList.add('show');
+      return;
+    }
+    var sBtn = e.target.closest('.ow-select .widget-row .widget-options button, .ow-scale .widget-row .widget-options button');
+    if (sBtn) {
+      var row = sBtn.closest('.widget-row');
+      var correct = row.dataset.correct;
+      row.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected', 'correct', 'incorrect'); });
+      var right = sBtn.dataset.choice === correct;
+      sBtn.classList.add(right ? 'correct' : 'incorrect');
+      var text = right ? (sBtn.dataset.fb || row.dataset.fb || 'Right.') : (sBtn.dataset.fb || row.dataset.hint || 'Not quite. Try again.');
+      var rf = row.querySelector('.row-feedback') || row.appendChild(document.createElement('div'));
+      rf.className = 'row-feedback ' + (right ? 'correct' : 'incorrect');
+      rf.textContent = text;
+      return;
+    }
+    var flip = e.target.closest('.ow-flip');
+    if (flip) { flip.classList.toggle('flipped'); return; }
+  });
+})();
+
+</script>
+</body>
+</html>

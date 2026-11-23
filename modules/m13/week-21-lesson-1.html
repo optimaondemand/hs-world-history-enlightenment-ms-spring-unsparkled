@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<title>The Zimmermann Telegram and Wilson's War Message</title>
+<style>
+body { margin: 0; padding: 0; font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif; background: #f4f6fa; }
+.canvas-frame { max-width: 1100px; margin: 0 auto; background: #ffffff; }
+@media print { body { background: #fff; } .canvas-frame { box-shadow: none; } }
+
+.optima-widget { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 18px 22px; margin: 18px 0; }
+.widget-kicker { font-size: 11px; color: #1B6A94; margin-bottom: 10px; letter-spacing: 0.4px; }
+.widget-question { font-size: 17px; color: #0E1C42; margin-bottom: 14px; line-height: 1.55; }
+.widget-row { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; }
+.widget-row-prompt { font-size: 15px; color: #0E1C42; margin-bottom: 8px; line-height: 1.5; font-style: italic; }
+.widget-options { display: flex; flex-wrap: wrap; gap: 8px; }
+.widget-options button { background: #FFFFFF; border: 1.5px solid #D0D9E8; border-radius: 8px; padding: 8px 14px; font-size: 14px; color: #0E1C42; cursor: pointer; transition: all 0.15s; font-family: inherit; }
+.widget-options button:hover { background: #F4F6FA; border-color: #55C8E8; }
+.widget-options button.selected { background: #0E1C42; color: #FFFFFF; border-color: #0E1C42; }
+.widget-options button.correct { background: #D8F0DD; border-color: #2A9D5C; color: #1A6B3D; }
+.widget-options button.incorrect { background: #FDECEC; border-color: #C0392B; color: #8A1F16; }
+.widget-feedback { background: #FFFFFF; border-left: 3px solid #C7922C; padding: 10px 14px; font-size: 15px; color: #1a2340; line-height: 1.55; margin: 10px 0; display: none; border-radius: 4px; }
+.widget-feedback.show { display: block; }
+.row-feedback { padding: 8px 12px; margin-top: 8px; font-size: 14px; border-radius: 4px; line-height: 1.5; }
+.row-feedback.correct { background: #D8F0DD; border-left: 3px solid #2A9D5C; color: #1A6B3D; }
+.row-feedback.incorrect { background: #FDECEC; border-left: 3px solid #C0392B; color: #8A1F16; }
+.widget-reset { background: transparent; border: 1px solid #C7922C; color: #C7922C; border-radius: 6px; padding: 6px 12px; font-size: 12px; cursor: pointer; font-family: inherit; margin-top: 6px; }
+.widget-reset:hover { background: #FDF3E3; }
+.ow-scale .widget-options { justify-content: space-between; }
+.ow-scale .widget-options button { flex: 1; text-align: center; }
+.ow-flip { background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 8px; padding: 18px 20px; cursor: pointer; text-align: center; }
+.ow-flip .ow-flip-back { display: none; color: #1a2340; }
+.ow-flip.flipped .ow-flip-front { display: none; }
+.ow-flip.flipped .ow-flip-back { display: block; }
+
+
+.gloss { border-bottom: 1px dotted #55C8E8; cursor: help; position: relative; }
+.gloss:hover .gloss-tip, .gloss:focus .gloss-tip { display: block; }
+.gloss-tip { display: none; position: absolute; z-index: 30; bottom: 100%; left: 0; width: 260px; background: #FFFFFF; border: 1px solid #D0D9E8; border-radius: 6px; padding: 10px 12px; margin-bottom: 6px; box-shadow: 0 6px 18px rgba(14,28,66,0.18); font-size: 13px; line-height: 1.5; color: #1a2340; }
+.gloss-pron { display: block; color: #55C8E8; font-style: italic; margin-bottom: 4px; }
+.gloss-audio { background: none; border: none; padding: 0 0 0 2px; font-size: 12px; cursor: pointer; vertical-align: middle; }
+
+
+.om-figure { margin: 0; }
+.om-svg { display: block; width: 100%; height: auto; border: 1px solid #D0D9E8; border-radius: 6px; }
+.om-label { pointer-events: none; }
+.om-hi { animation: omflash 1.6s ease-out 1; }
+@keyframes omflash { 0%,100% { fill: #0E1C42; } 30%,60% { fill: #C0392B; } }
+.om-caption { font-size: 13px; color: #6b7a99; line-height: 1.5; margin-top: 10px; }
+.om-maplink { color: #55C8E8; text-decoration: none; border-bottom: 1px dotted #55C8E8; cursor: pointer; }
+@media print { .om-svg { break-inside: avoid; } }
+
+</style>
+</head>
+<body>
+<div class="canvas-frame">
+<div id="optima-read-aloud" data-ra-skip role="region" aria-label="Read aloud">
+<style>
+#optima-read-aloud { background: linear-gradient(135deg, #E8F6FB 0%, #F4F9FC 100%); border: 1px solid #C5DCE5; border-left: 5px solid #2196D0; border-radius: 8px; padding: 14px 18px; margin: 0 0 20px 0; }
+#optima-read-aloud .ora-kicker { font-size: 11px; color: #1B6A94; letter-spacing: 0.4px; margin-bottom: 10px; }
+#optima-read-aloud .ora-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+#optima-read-aloud .ora-controls button { border-radius: 8px; padding: 8px 16px; font-size: 14px; cursor: pointer; font-family: inherit; transition: all 0.15s; }
+#ora-play { background: #0E1C42; color: #FFFFFF; border: 1.5px solid #0E1C42; }
+#ora-play:hover:enabled { background: #1B2D5E; }
+#ora-play:disabled { background: #D0D9E8; border-color: #D0D9E8; color: #6b7a99; cursor: default; }
+#ora-stop { background: #FFFFFF; color: #0E1C42; border: 1.5px solid #D0D9E8; }
+#ora-stop:hover:enabled { background: #F4F6FA; border-color: #55C8E8; }
+#ora-stop:disabled { color: #999; border-color: #E4E9F2; cursor: default; }
+#optima-read-aloud .ora-speed { font-size: 12px; color: #6b7a99; display: flex; align-items: center; gap: 6px; }
+#ora-rate { font-family: inherit; font-size: 13px; color: #0E1C42; border: 1.5px solid #D0D9E8; border-radius: 6px; padding: 5px 8px; background: #FFFFFF; }
+#ora-status { font-size: 12px; color: #666; }
+.ora-highlight { background: #FDF3E3 !important; box-shadow: inset 4px 0 0 #C7922C; border-radius: 4px; transition: background 0.2s; }
+</style>
+    <div class="ora-kicker">&#128266; READ ALOUD: LISTEN TO THIS PAGE</div>
+    <div class="ora-controls">
+        <button id="ora-play" type="button" aria-label="Listen to this page">&#9654;&#65039; Listen</button>
+        <button id="ora-stop" type="button" aria-label="Stop reading" disabled>&#9632; Stop</button>
+        <label class="ora-speed">Speed
+            <select id="ora-rate" aria-label="Reading speed">
+                <option value="0.8">Slower</option>
+                <option value="1" selected>Normal</option>
+                <option value="1.25">Faster</option>
+            </select>
+        </label>
+        <span id="ora-status" role="status" aria-live="polite"></span>
+    </div>
+<script>
+(function () {
+    "use strict";
+    var playBtn  = document.getElementById("ora-play");
+    var stopBtn  = document.getElementById("ora-stop");
+    var rateSel  = document.getElementById("ora-rate");
+    var statusEl = document.getElementById("ora-status");
+    if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+        playBtn.disabled = true;
+        rateSel.disabled = true;
+        statusEl.textContent = "Read-aloud is not supported in this browser.";
+        return;
+    }
+    var LABEL_PLAY   = "\u25B6\uFE0F Listen";
+    var LABEL_PAUSE  = "\u23F8\uFE0F Pause";
+    var LABEL_RESUME = "\u25B6\uFE0F Resume";
+    var BLOCK_SEL = "p, li, h1, h2, h3, h4, h5, h6, blockquote, td, th, dt, dd, figcaption, div";
+    var SKIP_SEL  = "#optima-read-aloud, [data-ra-skip], button, script, style, select, noscript, iframe";
+    var queue = [];
+    var idx = 0;
+    var playing = false, paused = false, stopping = false;
+    var currentBlock = null;
+    var currentUtterance = null;
+    var voices = [];
+    function loadVoices() { voices = window.speechSynthesis.getVoices(); }
+    loadVoices();
+    if ("onvoiceschanged" in window.speechSynthesis) {
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+    function pickVoice() {
+        if (!voices.length) loadVoices();
+        var en = voices.filter(function (v) { return /^en/i.test(v.lang); });
+        return en.filter(function (v) { return /natural/i.test(v.name); })[0]
+            || en.filter(function (v) { return /google us english/i.test(v.name); })[0]
+            || en.filter(function (v) { return v.default; })[0]
+            || en[0] || null;
+    }
+    function isVisible(el) {
+        return !!(el.offsetWidth || el.offsetHeight || el.getClientRects().length);
+    }
+    function collectQueue() {
+        var root = document.querySelector("[data-readaloud-root]")
+                || document.querySelector(".canvas-frame")
+                || document.body;
+        var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null, false);
+        var items = [];
+        var node;
+        while ((node = walker.nextNode())) {
+            if (!/\S/.test(node.textContent)) continue;
+            var el = node.parentElement;
+            if (!el || el.closest(SKIP_SEL)) continue;
+            if (!isVisible(el)) continue;
+            var block = el.closest(BLOCK_SEL) || root;
+            var last = items[items.length - 1];
+            if (last && last.el === block) last.text += " " + node.textContent;
+            else items.push({ el: block, text: node.textContent });
+        }
+        var q = [];
+        items.forEach(function (item) {
+            var clean = item.text.replace(/\s+/g, " ").trim();
+            if (!clean) return;
+            var sentences = clean.match(/[^.!?]+[.!?]+[\u201D"')\]]*\s*|[^.!?]+$/g) || [clean];
+            sentences.forEach(function (s) {
+                s = s.trim();
+                if (s) q.push({ el: item.el, text: s });
+            });
+        });
+        return q;
+    }
+    function highlight(el) {
+        if (el === currentBlock) return;
+        clearHighlight();
+        currentBlock = el;
+        if (el && el !== document.body) {
+            el.classList.add("ora-highlight");
+            try { el.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (e) {}
+        }
+    }
+    function clearHighlight() {
+        if (currentBlock) currentBlock.classList.remove("ora-highlight");
+        currentBlock = null;
+    }
+    function speakNext() {
+        if (idx >= queue.length) { finish("Finished reading this page."); return; }
+        var item = queue[idx];
+        highlight(item.el);
+        var u = new SpeechSynthesisUtterance(item.text);
+        u.rate = parseFloat(rateSel.value) || 1;
+        var v = pickVoice();
+        if (v) u.voice = v;
+        u.onend = function () {
+            if (stopping) return;
+            idx++;
+            speakNext();
+        };
+        u.onerror = function (e) {
+            if (stopping || e.error === "canceled" || e.error === "interrupted") return;
+            idx++;
+            speakNext();
+        };
+        currentUtterance = u;
+        window.speechSynthesis.speak(u);
+        statusEl.textContent = "Reading... " + (idx + 1) + " / " + queue.length;
+    }
+    function finish(message) {
+        playing = false;
+        paused = false;
+        clearHighlight();
+        playBtn.textContent = LABEL_PLAY;
+        stopBtn.disabled = true;
+        statusEl.textContent = message || "";
+        currentUtterance = null;
+    }
+    playBtn.addEventListener("click", function () {
+        if (playing && !paused) {
+            window.speechSynthesis.pause();
+            paused = true;
+            playBtn.textContent = LABEL_RESUME;
+            statusEl.textContent = "Paused";
+            return;
+        }
+        if (playing && paused) {
+            window.speechSynthesis.resume();
+            paused = false;
+            playBtn.textContent = LABEL_PAUSE;
+            statusEl.textContent = "Reading... " + (idx + 1) + " / " + queue.length;
+            return;
+        }
+        queue = collectQueue();
+        if (!queue.length) { statusEl.textContent = "Nothing to read on this page."; return; }
+        idx = 0;
+        stopping = false;
+        playing = true;
+        paused = false;
+        window.speechSynthesis.cancel();
+        playBtn.textContent = LABEL_PAUSE;
+        stopBtn.disabled = false;
+        speakNext();
+    });
+    stopBtn.addEventListener("click", function () {
+        stopping = true;
+        window.speechSynthesis.cancel();
+        finish("");
+    });
+    rateSel.addEventListener("change", function () {
+        if (!playing || paused) return;
+        stopping = true;
+        window.speechSynthesis.cancel();
+        setTimeout(function () { stopping = false; speakNext(); }, 60);
+    });
+    window.addEventListener("pagehide", function () { window.speechSynthesis.cancel(); });
+})();
+</script>
+</div>
+<div style="background: #0E1C42; border-bottom: 5px solid #55C8E8; padding: 22px 34px;">
+    <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 10px;">
+        <div style="width: 52px; height: 52px; border-radius: 50%; background: #FFFFFF; display: flex; align-items: center; justify-content: center; flex-shrink: 0;"><img src="https://raw.githubusercontent.com/optimaondemand/optima-assets/eeb0b335630058906d52f478028361d352253a93/images/Optima%20Final%20Circle%20-%20Owl%20Only.png" alt="Optima Academy" style="width: 50px; height: 40px; object-fit: contain;" /></div>
+        <div>
+            <div style="font-size: 28px; color: #ffffff; line-height: 1.2;">Optima Academy Online</div>
+            <div style="font-size: 12px; color: #55C8E8;">An Education Experience Company</div>
+        </div>
+    </div>
+    <div style="font-size: 36px; color: #ffffff; margin-bottom: 6px;">WORLD HISTORY: ENLIGHTENMENT TO PRESENT</div>
+</div>
+<div style="background: #FFFFFF; border-bottom: 2px solid #D0D9E8; display: flex; flex-wrap: wrap;"><div style="flex: 1; min-width: 140px; padding: 12px 16px; border-right: 1px solid #D0D9E8;">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Quarter / Module</div>
+        <div style="font-size: 17px; color: #0E1C42;">Q3 &middot; 1917: America In, Russia Out</div>
+    </div><div style="flex: 1; min-width: 140px; padding: 12px 16px; ">
+        <div style="font-size: 11px; color: #6b7a99; margin-bottom: 4px;">Topic</div>
+        <div style="font-size: 17px; color: #0E1C42;">The Zimmermann Telegram and Wilson's War Message</div>
+    </div></div>
+<div style="padding: 24px 34px;">
+
+<div style="background: #EEF1F8; border-left: 5px solid #0E1C42; border-radius: 7px; padding: 18px 22px; margin-bottom: 20px;">
+        <div style="font-size: 22px; color: #0E1C42; margin-bottom: 4px;">The Zimmermann Telegram and Wilson's War Message</div>
+        <div style="font-size: 16px; color: #666;">How a neutral nation, a secret telegram, and a President&rsquo;s choice changed the war.</div>
+    </div>
+<div style="font-size:13px; color:#6b7a99; border-top:1px dashed #D0D9E8; padding-top:10px; margin-top:4px; margin-bottom:16px;">&#128204; Before you begin this module, open the short introduction survey that opens &ldquo;1917: America In, Russia Out.&rdquo; Look for it in your Canvas course navigation.</div>
+<div style="background: #FFFFFF; border-top: 3px solid #0E1C42; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C7922C; margin-bottom: 14px;">&#127919; OBJECTIVES</div>
+        <div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; border-left: 3px solid #D0D9E8; padding-left: 14px;"><span style="color: #C7922C; font-size: 16px; flex-shrink: 0;">&#9654;</span><div style="font-size: 16px; color: #1a2340; line-height: 1.55;">Explain how the U-boat campaign and the Zimmermann Telegram moved the United States toward war.</div></div><div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; border-left: 3px solid #D0D9E8; padding-left: 14px;"><span style="color: #C7922C; font-size: 16px; flex-shrink: 0;">&#9654;</span><div style="font-size: 16px; color: #1a2340; line-height: 1.55;">Identify the reasons Wilson gave for war and the other forces that pushed the country toward it.</div></div><div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; border-left: 3px solid #D0D9E8; padding-left: 14px;"><span style="color: #C7922C; font-size: 16px; flex-shrink: 0;">&#9654;</span><div style="font-size: 16px; color: #1a2340; line-height: 1.55;">Describe what the United States could and could not contribute in 1917.</div></div>
+    </div>
+<div style="background: #FFFFFF; border-top: 3px solid #0E1C42; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C7922C; margin-bottom: 14px;">&#128218; MATERIALS</div>
+        <div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; border-left: 3px solid #D0D9E8; padding-left: 14px;"><span style="color: #C7922C; font-size: 16px; flex-shrink: 0;">&#9654;</span><div style="font-size: 16px; color: #1a2340; line-height: 1.55;">Your notebook and a pen</div></div><div style="display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; border-left: 3px solid #D0D9E8; padding-left: 14px;"><span style="color: #C7922C; font-size: 16px; flex-shrink: 0;">&#9654;</span><div style="font-size: 16px; color: #1a2340; line-height: 1.55;">This week&rsquo;s two primary sources, open in another tab</div></div>
+    </div>
+<div style="background: #FFFFFF; border-top: 3px solid #0E1C42; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C7922C; margin-bottom: 14px;">&#9200; THIS LESSON AT A GLANCE</div>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px; padding:10px 14px; background:#FFFFFF; border:1px solid #D0D9E8; border-radius:6px;">
+        <div style="font-size:15px; color:#1a2340;">Read: neutrality and the German mistakes</div>
+        <span style="display:inline-block; background:#FDF3E3; color:#C7922C; border:1px solid #C7922C; border-radius:999px; padding:2px 11px; font-size:11px; margin-left:10px; vertical-align:middle; white-space:nowrap;">&#9200; 15 min</span>
+    </div><div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px; padding:10px 14px; background:#FFFFFF; border:1px solid #D0D9E8; border-radius:6px;">
+        <div style="font-size:15px; color:#1a2340;">Read: the decision and America's first contribution</div>
+        <span style="display:inline-block; background:#FDF3E3; color:#C7922C; border:1px solid #C7922C; border-radius:999px; padding:2px 11px; font-size:11px; margin-left:10px; vertical-align:middle; white-space:nowrap;">&#9200; 15 min</span>
+    </div><div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px; padding:10px 14px; background:#FFFFFF; border:1px solid #D0D9E8; border-radius:6px;">
+        <div style="font-size:15px; color:#1a2340;">Study the figure and technology boxes</div>
+        <span style="display:inline-block; background:#FDF3E3; color:#C7922C; border:1px solid #C7922C; border-radius:999px; padding:2px 11px; font-size:11px; margin-left:10px; vertical-align:middle; white-space:nowrap;">&#9200; 5 min</span>
+    </div><div style="display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px; padding:10px 14px; background:#FFFFFF; border:1px solid #D0D9E8; border-radius:6px;">
+        <div style="font-size:15px; color:#1a2340;">Draft notes for your discussion post</div>
+        <span style="display:inline-block; background:#FDF3E3; color:#C7922C; border:1px solid #C7922C; border-radius:999px; padding:2px 11px; font-size:11px; margin-left:10px; vertical-align:middle; white-space:nowrap;">&#9200; 10 min</span>
+    </div>
+    </div>
+<div style="background: #FDF3E3; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C7922C; margin-bottom: 14px;">Glossary of Subject Vocabulary</div>
+        <p style="font-size:14px; color:#6b7a99; margin-bottom:12px;">A few words worth reviewing before you read on.</p><div id="gloss-autocracy" style="margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid #D0D9E8;">
+        <div style="font-size:16px; color:#0E1C42;"><strong>autocracy</strong><button class="gloss-audio" onclick="speakGloss(event,'aw-TOK-ruh-see')" aria-label="Play pronunciation">&#128266;</button></div>
+        <span class="gloss-pron" style="font-size:13px;">aw-TOK-ruh-see</span>
+        <div style="font-size:14px; color:#1a2340; line-height:1.5;">Government by one ruler who holds unlimited power.</div>
+    </div><div id="gloss-belligerent" style="margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid #D0D9E8;">
+        <div style="font-size:16px; color:#0E1C42;"><strong>belligerent</strong><button class="gloss-audio" onclick="speakGloss(event,'buh-LIJ-er-unt')" aria-label="Play pronunciation">&#128266;</button></div>
+        <span class="gloss-pron" style="font-size:13px;">buh-LIJ-er-unt</span>
+        <div style="font-size:14px; color:#1a2340; line-height:1.5;">A nation that is taking part in a war.</div>
+    </div><div id="gloss-blockade" style="margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid #D0D9E8;">
+        <div style="font-size:16px; color:#0E1C42;"><strong>blockade</strong><button class="gloss-audio" onclick="speakGloss(event,'blok-AYD')" aria-label="Play pronunciation">&#128266;</button></div>
+        <span class="gloss-pron" style="font-size:13px;">blok-AYD</span>
+        <div style="font-size:14px; color:#1a2340; line-height:1.5;">Using warships to cut off an enemy&rsquo;s trade by sea.</div>
+    </div><div id="gloss-cipher" style="margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid #D0D9E8;">
+        <div style="font-size:16px; color:#0E1C42;"><strong>cipher</strong><button class="gloss-audio" onclick="speakGloss(event,'SY-fer')" aria-label="Play pronunciation">&#128266;</button></div>
+        <span class="gloss-pron" style="font-size:13px;">SY-fer</span>
+        <div style="font-size:14px; color:#1a2340; line-height:1.5;">A system of secret writing used to hide the meaning of a message.</div>
+    </div><div id="gloss-convoy" style="margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid #D0D9E8;">
+        <div style="font-size:16px; color:#0E1C42;"><strong>convoy</strong><button class="gloss-audio" onclick="speakGloss(event,'KON-voy')" aria-label="Play pronunciation">&#128266;</button></div>
+        <span class="gloss-pron" style="font-size:13px;">KON-voy</span>
+        <div style="font-size:14px; color:#1a2340; line-height:1.5;">A group of merchant ships that sail together, guarded by warships.</div>
+    </div><div id="gloss-straits" style="margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid #D0D9E8;">
+        <div style="font-size:16px; color:#0E1C42;"><strong>straits</strong><button class="gloss-audio" onclick="speakGloss(event,'STRAYTS')" aria-label="Play pronunciation">&#128266;</button></div>
+        <span class="gloss-pron" style="font-size:13px;">STRAYTS</span>
+        <div style="font-size:14px; color:#1a2340; line-height:1.5;">A narrow strip of water that joins two larger bodies of water.</div>
+    </div>
+    </div>
+<div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C7922C; margin-bottom: 14px;">TODAY'S FOCUS</div>
+        <p style="font-size:17px; color:#1a2340; line-height:1.7; margin:0 0 14px 0;">On April 2, 1917, President Woodrow Wilson asked Congress to declare war on Germany. Two weeks earlier the tsar of Russia had lost his throne. Within a year Russia would be out of the war and America would be in it. This week asks which of those two events changed the war more. Today&rsquo;s lesson covers how the United States was drawn in. The next lesson covers Russia&rsquo;s exit. Keep both in view.</p>
+    </div>
+<p style="font-size:14px; color:#6b7a99; font-style:italic; margin:0 0 20px 0;">This lesson&rsquo;s graded assessment, the Primary Source Exercise, follows after you finish reading. Look for it in your Canvas course navigation.</p>
+<div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C7922C; margin-bottom: 14px;">A PRESIDENT WHO WANTED PEACE</div>
+        <p style="font-size:17px; color:#1a2340; line-height:1.7; margin:0 0 14px 0;">Wilson had spent his career as a professor and a university president. He won the presidency in 1912, and he won again in 1916 with a slogan that said he had kept the country out of war. For two and a half years he held to neutrality. He protested the sinking of the Lusitania, and he protested the British blockade too.</p>
+<p style="font-size:17px; color:#1a2340; line-height:1.7; margin:0 0 14px 0;">Americans were divided. Many had German or Irish roots and felt no love for Britain. Others felt close to Britain and France by language, law, and trade. American banks had lent the Allies billions of dollars, and American factories sold them shells. But most Americans saw no reason to send their sons to Europe.</p>
+<p style="font-size:17px; color:#1a2340; line-height:1.7; margin:0 0 14px 0;">Wilson also tried to act as a peacemaker. In December 1916 he asked both sides to state their war aims. Germany answered vaguely, and the Allies replied with demands that no peace conference could easily meet. The fighting went on.</p>
+<p style="font-size:17px; color:#1a2340; line-height:1.7; margin:0 0 14px 0;">In January 1917 Wilson offered a plan. He told the Senate that the war should end in &ldquo;a peace without victory.&rdquo; Victory, he said, would mean a peace forced on the loser, and such a peace would not last. It was a lofty hope, and it was a risky one, because it asked proud nations to accept an end without a winner. Germany answered it within days.</p>
+    </div>
+<div class="optima-widget ow-reflect">
+        <div class="widget-kicker">WHAT DO YOU THINK?</div>
+        <div class="widget-question">In January 1917 Wilson asked for a peace without victory. Was that a realistic hope?</div>
+        <div class="widget-options"><button data-response="Wilson believed a peace forced on a loser would not last. But the lesson calls the hope lofty and risky, because it asked proud nations to end a war with no winner after enormous losses.">Yes, tired nations might have accepted it</button><button data-response="Germany answered within days, and the next section shows how. The Allies, for their part, had answered his earlier request with demands that no peace conference could easily meet.">No, proud nations would not accept it</button><button data-response="That is the kind of question historians ask about turning points. Notice that the answer came from Berlin within days, as a decision and not an accident. Ask who made it, and what else they might have done.">It might have worked if Germany had answered differently</button></div>
+        <div class="widget-feedback"></div>
+        <button class="widget-reset">Reset</button>
+    </div>
+<div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C7922C; margin-bottom: 14px;">TWO MISTAKES IN BERLIN</div>
+        <p style="font-size:17px; color:#1a2340; line-height:1.7; margin:0 0 14px 0;">On January 31 Germany announced that its <span class="gloss" tabindex="0"><em>U-boats</em><button class="gloss-audio" onclick="speakGloss(event,'YOO-boht')" aria-label="Play pronunciation">&#128266;</button><span class="gloss-tip"><span class="gloss-pron">YOO-boht</span>Short for the German word Unterseeboot, meaning &lsquo;undersea boat.&rsquo; It is the name for a German submarine. <a class="om-maplink" href="#gloss-u-boat">See the glossary box.</a></span></span> would sink all ships near Britain without warning. Wilson broke off diplomatic relations on February 3, but he still hoped to avoid war.</p>
+<p style="font-size:17px; color:#1a2340; line-height:1.7; margin:0 0 14px 0;">Then came a second blow. In January the German foreign secretary, Arthur Zimmermann, had sent a secret message to Germany&rsquo;s diplomats in Mexico. It said that if the United States entered the war, Germany should offer Mexico an alliance. In return, Germany would help Mexico to win back Texas, New Mexico, and Arizona. The message was written in a <span class="gloss" tabindex="0"><strong>cipher</strong><button class="gloss-audio" onclick="speakGloss(event,'SY-fer')" aria-label="Play pronunciation">&#128266;</button><span class="gloss-tip"><span class="gloss-pron">SY-fer</span>A system of secret writing used to hide the meaning of a message. <a class="om-maplink" href="#gloss-cipher">See the glossary box.</a></span></span>, and Zimmermann thought it was safe.</p>
+<p style="font-size:17px; color:#1a2340; line-height:1.7; margin:0 0 14px 0;">It was not. British codebreakers in a naval office called Room 40 had broken the German code. They read the message and kept it secret for weeks, until they found a way to show it to the Americans without revealing how they had read it. Wilson received the text on February 24, and newspapers printed it on March 1. Many Americans first thought it was a British forgery. Then Zimmermann confirmed it himself in public. That admission did more to turn American opinion against Germany than anything a British writer could have said.</p>
+<p style="font-size:17px; color:#1a2340; line-height:1.7; margin:0 0 14px 0;">The offer was not realistic. Mexico was torn by its own revolution and had no hope of conquering the American Southwest. Mexico&rsquo;s government declined. But Americans in the West and South, who had cared little about the war, now saw danger on their own border.</p>
+    </div>
+<div style="background: #EEF1F8; border-top: 3px solid #55C8E8; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C7922C; margin-bottom: 14px;">Foreign Language Vocabulary</div>
+        <p style="font-size:14px; color:#6b7a99; margin-bottom:12px;">A foreign-language term appears just above. Here is how to say it and what it means.</p><div id="gloss-u-boat" style="margin-bottom:12px; padding-bottom:10px; border-bottom:1px solid #D0D9E8;">
+        <div style="font-size:16px; color:#0E1C42;"><strong>U-boat</strong><button class="gloss-audio" onclick="speakGloss(event,'YOO-boht')" aria-label="Play pronunciation">&#128266;</button></div>
+        <span class="gloss-pron" style="font-size:13px;">YOO-boht</span>
+        <div style="font-size:14px; color:#1a2340; line-height:1.5;">Short for the German word Unterseeboot, meaning &lsquo;undersea boat.&rsquo; It is the name for a German submarine.</div>
+    </div>
+    </div>
+<div id="fig-21-1-zimmermann"><div style="background: #FDF3E3; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C7922C; margin-bottom: 14px;">&#128100; HISTORICAL FIGURE</div>
+        <div style="display:flex;flex-wrap:wrap;align-items:flex-start;"><div style="flex:1 1 260px;min-width:240px;"><div style="font-size:17px;color:#0E1C42;font-weight:600;">Arthur Zimmermann<button class="gloss-audio" onclick="speakGloss(event,'AR-toor TSIM-er-mahn')" aria-label="Play pronunciation">&#128266;</button></div><span class="gloss-pron" style="font-size:13px;display:block;margin-bottom:8px;">AR-toor TSIM-er-mahn</span><p style="font-size:15px; color:#1a2340; line-height:1.6; margin:0 0 10px 0;">Arthur Zimmermann (1864 to 1940) was a German diplomat who became the foreign secretary in November 1916. He was one of the few top officials who did not come from the old noble families, and he had a reputation for being blunt.</p>
+<p style="font-size:15px; color:#1a2340; line-height:1.6; margin:0 0 10px 0;">In January 1917 he supported the decision to resume unrestricted submarine warfare. He also sent the telegram that bears his name, offering Mexico an alliance against the United States. When the British gave the text to Wilson, many people could not believe a government would do something so reckless.</p>
+<p style="font-size:15px; color:#1a2340; line-height:1.6; margin:0 0 10px 0;">Then Zimmermann told journalists in March that the message was real. His statement ended any doubt in America. He left office in August 1917.</p></div></div>
+    </div></div>
+<div class="optima-widget ow-select" id="w21-1-a">
+        <div class="widget-kicker">CHECK YOUR UNDERSTANDING</div>
+        <div class="widget-question">Use what you read about the telegram.</div>
+        <div class="widget-row" data-correct="2" data-hint="Ask who in America felt the danger, and why.">
+            <div class="widget-row-prompt">The offer to Mexico was not realistic. Why did the telegram still change American opinion?</div>
+            <div class="widget-options"><button data-choice="0" data-fb="Mexico's government declined. The telegram mattered for another reason.">Mexico accepted the offer</button><button data-choice="1" data-fb="Many Americans first thought so. Then Zimmermann confirmed it himself in public.">It was proved to be a British forgery</button><button data-choice="2" data-fb="Right. Americans in the West and South, who had cared little about the war, now saw danger close to home.">It put a danger on America's own border, and Zimmermann confirmed it was real</button></div>
+        </div><div class="widget-row" data-correct="0" data-hint="Think about what else the British were protecting.">
+            <div class="widget-row-prompt">Why did the British wait weeks before showing the telegram to the Americans?</div>
+            <div class="widget-options"><button data-choice="0" data-fb="Right. Room 40 had broken the cipher, and the British wanted to keep that secret.">They had to find a way to show it without revealing that they could read the German code</button><button data-choice="1" data-fb="They had read it. The delay was about protecting how they had read it.">They were not sure the message was real</button><button data-choice="2" data-fb="Nothing in the lesson says so. Think about what the British stood to lose by showing it too soon.">Wilson had asked them to wait</button></div>
+        </div>
+        <button class="widget-reset">Reset</button>
+    </div>
+<div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C7922C; margin-bottom: 14px;">THE DECISION</div>
+        <p style="font-size:17px; color:#1a2340; line-height:1.7; margin:0 0 14px 0;">In mid-March the news from Russia changed the picture. Tsar Nicholas II gave up his throne on March 15. Until then, some Americans had hesitated to fight beside an <span class="gloss" tabindex="0"><strong>autocracy</strong><button class="gloss-audio" onclick="speakGloss(event,'aw-TOK-ruh-see')" aria-label="Play pronunciation">&#128266;</button><span class="gloss-tip"><span class="gloss-pron">aw-TOK-ruh-see</span>Government by one ruler who holds unlimited power. <a class="om-maplink" href="#gloss-autocracy">See the glossary box.</a></span></span>. Now the Allies could be described as a league of free peoples. In the same week, German submarines sank three American merchant ships. Wilson&rsquo;s cabinet voted for war.</p>
+<p style="font-size:17px; color:#1a2340; line-height:1.7; margin:0 0 14px 0;">On the evening of April 2 Wilson spoke to a packed Congress. Germany&rsquo;s submarine war, he said, was &ldquo;a war against all nations.&rdquo; He argued that America must fight, not for conquest, but for the rights of free peoples. &ldquo;The world must be made safe for democracy,&rdquo; he said. You will read part of this speech as your first primary source this week.</p>
+<p style="font-size:17px; color:#1a2340; line-height:1.7; margin:0 0 14px 0;">The Senate voted for war on April 4 by 82 to 6. The House voted on April 6 by 373 to 50. Wilson was careful to call the United States an &ldquo;associated power,&rdquo; not an ally. The nation did not sign the secret treaties that the European Allies had made among themselves. This choice would matter at the peace conference.</p>
+<p style="font-size:17px; color:#1a2340; line-height:1.7; margin:0 0 14px 0;">Notice that Wilson spoke of ideals, but other forces were at work too. America had money tied up in an Allied victory, its ships were being sunk, and its honor was challenged. Real events, not speeches alone, had pushed the country toward war. A good historian keeps both kinds of cause in view.</p>
+    </div>
+<div id="fig-21-2-wilson"><div style="background: #FDF3E3; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C7922C; margin-bottom: 14px;">&#128100; HISTORICAL FIGURE</div>
+        <div style="display:flex;flex-wrap:wrap;align-items:flex-start;"><div style="flex:1 1 260px;min-width:240px;"><div style="font-size:17px;color:#0E1C42;font-weight:600;">Woodrow Wilson<button class="gloss-audio" onclick="speakGloss(event,'WOOD-roh WIL-sun')" aria-label="Play pronunciation">&#128266;</button></div><span class="gloss-pron" style="font-size:13px;display:block;margin-bottom:8px;">WOOD-roh WIL-sun</span><p style="font-size:15px; color:#1a2340; line-height:1.6; margin:0 0 10px 0;">Woodrow Wilson (1856 to 1924) was the twenty-eighth president of the United States. He had been a professor of politics and the president of Princeton University before he became governor of New Jersey and then president in 1913. He was a serious man with strong moral beliefs, raised in a Presbyterian family.</p>
+<p style="font-size:15px; color:#1a2340; line-height:1.6; margin:0 0 10px 0;">Wilson kept the United States neutral for nearly three years. When he finally asked for war in April 1917, he cast it as a crusade for democracy. He spoke with great skill, but critics said that he mixed moral language with ordinary power politics.</p>
+<p style="font-size:15px; color:#1a2340; line-height:1.6; margin:0 0 10px 0;">At the end of the war he traveled to Paris, the first sitting president to cross the Atlantic, to help make the peace. You will read about his hopes for the peace, and the Senate&rsquo;s response, in a later lesson. He suffered a severe stroke in 1919 and left office in 1921.</p></div></div>
+    </div></div>
+<div class="optima-widget ow-select" id="w21-1-b">
+        <div class="widget-kicker">SORT THE CAUSES</div>
+        <div class="widget-question">Wilson spoke of ideals, but the lesson says other forces pushed America toward war. Sort each cause.</div>
+        <div class="widget-row" data-correct="1" data-hint="Ask whether this was something that happened, or something Wilson argued.">
+            <div class="widget-row-prompt">Wilson said America must fight for the rights of free peoples.</div>
+            <div class="widget-options"><button data-choice="0" data-fb="That was a speech about purposes, not an event on the ground.">A real event</button><button data-choice="1" data-fb="Right. This is the cause Wilson put into words.">An ideal</button><button data-choice="2" data-fb="He spoke of rights, not of loans or profits.">A money interest</button></div>
+        </div><div class="widget-row" data-correct="0" data-hint="Was this a speech, a loan, or something that happened?">
+            <div class="widget-row-prompt">Three American merchant ships were sunk by German submarines in one week.</div>
+            <div class="widget-options"><button data-choice="0" data-fb="Right. Ships and lives were being lost, and that pushed the country toward war.">A real event</button><button data-choice="1" data-fb="This was not an argument. It was something that happened.">An ideal</button><button data-choice="2" data-fb="Ships and lives were lost, which is more than a matter of money.">A money interest</button></div>
+        </div><div class="widget-row" data-correct="2" data-hint="Which cause is about what America stood to lose?">
+            <div class="widget-row-prompt">American banks had lent the Allies billions of dollars.</div>
+            <div class="widget-options"><button data-choice="0" data-fb="A loan is not an ideal.">An ideal</button><button data-choice="1" data-fb="It is a fact, but the lesson names it as a stake the country had in the outcome.">A real event</button><button data-choice="2" data-fb="Right. America had money tied up in an Allied victory.">A money interest</button></div>
+        </div><div class="widget-row" data-correct="2" data-hint="Did this happen, or was it argued?">
+            <div class="widget-row-prompt">The Zimmermann Telegram offered Mexico an alliance against the United States.</div>
+            <div class="widget-options"><button data-choice="0" data-fb="This was about danger to the border, not about loans.">A money interest</button><button data-choice="1" data-fb="The telegram was a document that arrived, not a principle.">An ideal</button><button data-choice="2" data-fb="Right. It was a real event that put danger on America's own border.">A real event</button></div>
+        </div>
+        <button class="widget-reset">Reset</button>
+    </div>
+<div style="background: #FFFFFF; border-top: 3px solid #C7922C; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C7922C; margin-bottom: 14px;">WHAT AMERICA COULD DO</div>
+        <p style="font-size:17px; color:#1a2340; line-height:1.7; margin:0 0 14px 0;">America&rsquo;s army in April 1917 was small. It had about 130,000 regular soldiers, plus the state National Guard. It had almost no tanks, few modern guns, and no experience of this kind of war. In May Congress passed a law to draft men, and the army began to grow. General John Pershing took command of the American Expeditionary Force. He insisted that Americans fight as a separate army under their own flag, rather than serving in British and French units. British and French leaders wanted men at once and argued with him.</p>
+<p style="font-size:17px; color:#1a2340; line-height:1.7; margin:0 0 14px 0;">American help came quickly in other forms. American destroyers joined the convoys that protected ships from U-boats. American banks kept lending money to the Allies, and American farms and factories fed and armed them. At home, the government took charge of the economy. A new Food Administration under Herbert Hoover urged families to save wheat and meat for the army and the Allies. The Treasury sold Liberty Bonds to ordinary citizens, and the sales raised about seventeen billion dollars over the course of the war. The home front you studied last week now had an American version. In the first year, the biggest contribution was hope. The Allies were tired and near the edge, and a rich new ally promised that time was on their side.</p>
+<p style="font-size:17px; color:#1a2340; line-height:1.7; margin:0 0 14px 0;">But time was needed. By the end of 1917 only a few American divisions were in France. A year after the war message, the Allies still waited for the mass of American soldiers. In the meantime, a very different event was taking place in the east.</p>
+    </div>
+<div id="fig-21-3-room40"><div style="background: #EEF1F8; border-top: 3px solid #55C8E8; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C7922C; margin-bottom: 14px;">&#128295; TECHNOLOGY</div>
+        <div style="display:flex;flex-wrap:wrap;align-items:flex-start;"><div style="flex:1 1 260px;min-width:240px;"><div style="font-size:17px;color:#0E1C42;font-weight:600;">Room 40 and the Cipher War<button class="gloss-audio" onclick="speakGloss(event,'Room 40 and the Cipher War')" aria-label="Play pronunciation">&#128266;</button></div><p style="font-size:15px; color:#1a2340; line-height:1.6; margin:0 0 10px 0;">Room 40 was a secret office of the British Admiralty, set up in the autumn of 1914. Its workers were not sailors. They were professors, linguists, and puzzle experts who worked to break German codes. The name came from the number of the room in the Admiralty building.</p>
+<p style="font-size:15px; color:#1a2340; line-height:1.6; margin:0 0 10px 0;">The Germans sent many messages by radio and by cable, using ciphers that replaced words and letters with numbers. Room 40 collected German codebooks and slowly learned to read the messages. Britain also cut Germany&rsquo;s overseas telegraph cables early in the war, which forced German diplomats to send messages through other countries&rsquo; lines.</p>
+<p style="font-size:15px; color:#1a2340; line-height:1.6; margin:0 0 10px 0;">In January 1917 Room 40 read Zimmermann&rsquo;s telegram. The British kept it quiet until they could use it safely. The episode shows how information, as well as armies, could change the course of a war.</p></div></div>
+    </div></div>
+<div class="optima-widget ow-reflect">
+        <div class="widget-kicker">IF YOU WERE AN ALLIED LEADER</div>
+        <div class="widget-question">It is spring 1917 and America has just declared war. Your armies are tired. What do you ask for first?</div>
+        <div class="widget-options"><button data-response="British and French leaders wanted men at once, and they argued with Pershing, who insisted that Americans fight as a separate army under their own flag. America had about 130,000 regular soldiers and almost no tanks and few modern guns, and only a few divisions were in France by the end of the year.">Soldiers, right now</button><button data-response="American destroyers did join the convoys that protected ships from U-boats. This help came quickly, while an army still had to be drafted and trained.">Ships and escorts for the convoys</button><button data-response="American banks kept lending, and American farms and factories fed and armed the Allies. At home the government took charge of the economy, with a Food Administration under Herbert Hoover, and Liberty Bonds sold to ordinary citizens raised about seventeen billion dollars.">Money and supplies</button></div>
+        <div class="widget-feedback"></div>
+        <button class="widget-reset">Reset</button>
+    </div>
+<div style="background: #FFFFFF; border-top: 3px solid #55C8E8; border: 1px solid #D0D9E8; border-radius: 8px; padding: 20px 24px; margin-bottom: 20px;">
+        <div style="font-size: 11px; color: #C7922C; margin-bottom: 14px;">&#128279; THIS WEEK'S ASSESSMENT</div>
+        <p style="font-size:16px; color:#1a2340; line-height:1.6;">Ready to check your understanding? Look for the Primary Source Exercise in your Canvas course navigation.</p><p style="font-size:13px; color:#6b7a99; margin-top:8px;">If this assessment has not yet been assigned in Canvas, it will appear there once your teacher publishes it.</p>
+    </div>
+
+</div>
+<div style="background: #0E1C42; border-top: 3px solid #55C8E8; padding: 18px 34px; text-align: center;">
+    <div style="font-size: 17px; color: #ffffff; margin-bottom: 6px;"><span style="color: #55C8E8;">Optima Academy Online</span> &middot; WORLD HISTORY: ENLIGHTENMENT TO PRESENT &middot; Quarter 3</div>
+    <div style="font-size: 13px; color: rgba(255,255,255,0.65); margin-bottom: 4px;">1917: America In, Russia Out</div>
+    <div style="font-size: 12px; color: rgba(255,255,255,0.4);">&copy; Optima Academy Online</div>
+</div>
+</div>
+<script>
+
+function speakGloss(evt, phonetic) {
+  evt.stopPropagation();
+  evt.preventDefault();
+  if (!window.speechSynthesis) { return; }
+  var u = new SpeechSynthesisUtterance(phonetic);
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(u);
+}
+
+
+function omShowFeature(evt, mapId, featId) {
+  evt.preventDefault();
+  var el = document.getElementById(featId);
+  var box = document.getElementById(mapId);
+  if (box) { box.scrollIntoView({behavior:'smooth', block:'center'}); }
+  if (el) {
+    el.classList.remove('om-hi');
+    void el.offsetWidth;
+    el.classList.add('om-hi');
+  }
+}
+
+
+(function () {
+  document.addEventListener('click', function (e) {
+    var reset = e.target.closest('.widget-reset');
+    if (reset) {
+      var w = reset.closest('.optima-widget');
+      w.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected', 'correct', 'incorrect'); });
+      w.querySelectorAll('.widget-feedback').forEach(function (f) { f.classList.remove('show'); f.textContent = ''; });
+      w.querySelectorAll('.row-feedback').forEach(function (f) { f.remove(); });
+      w.querySelectorAll('.ow-flip.flipped').forEach(function (c) { c.classList.remove('flipped'); });
+      return;
+    }
+    var rBtn = e.target.closest('.ow-reflect .widget-options button');
+    if (rBtn) {
+      var rw = rBtn.closest('.optima-widget');
+      rw.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected'); });
+      rBtn.classList.add('selected');
+      var fb = rw.querySelector('.widget-feedback');
+      fb.textContent = rBtn.dataset.response || '';
+      fb.classList.add('show');
+      return;
+    }
+    var sBtn = e.target.closest('.ow-select .widget-row .widget-options button, .ow-scale .widget-row .widget-options button');
+    if (sBtn) {
+      var row = sBtn.closest('.widget-row');
+      var correct = row.dataset.correct;
+      row.querySelectorAll('.widget-options button').forEach(function (b) { b.classList.remove('selected', 'correct', 'incorrect'); });
+      var right = sBtn.dataset.choice === correct;
+      sBtn.classList.add(right ? 'correct' : 'incorrect');
+      var text = right ? (sBtn.dataset.fb || row.dataset.fb || 'Right.') : (sBtn.dataset.fb || row.dataset.hint || 'Not quite. Try again.');
+      var rf = row.querySelector('.row-feedback') || row.appendChild(document.createElement('div'));
+      rf.className = 'row-feedback ' + (right ? 'correct' : 'incorrect');
+      rf.textContent = text;
+      return;
+    }
+    var flip = e.target.closest('.ow-flip');
+    if (flip) { flip.classList.toggle('flipped'); return; }
+  });
+})();
+
+</script>
+</body>
+</html>
